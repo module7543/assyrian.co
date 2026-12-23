@@ -198,6 +198,41 @@
 
   if(window.ResizeObserver) new ResizeObserver(function(){root.style.setProperty('--player',bar.offsetHeight+'px')}).observe(bar);
 
+  /* visitor counts (Umami, no cookies): visits, plays, and which parts were really listened to; live site only */
+  (function(){
+    if(['assyrian.co','www.assyrian.co'].indexOf(location.hostname)<0) return;
+    var queue=[], js=document.createElement('script');
+    function count(name){
+      if(queue) queue.push(name);
+      else if(window.umami) try{Promise.resolve(window.umami.track(name)).catch(function(){})}catch(e){}
+    }
+    js.src='https://cloud.umami.is/script.js';
+    js.setAttribute('data-website-id','cd8fe7ef-8577-4b01-9248-b66fe3d53e0f');
+    js.setAttribute('data-exclude-hash','true');
+    js.onload=function(){var waiting=queue; queue=null; waiting.forEach(count)};
+    js.onerror=function(){queue=null};
+    document.head.appendChild(js);
+
+    /* the same names in both languages; the page address tells them apart */
+    var names=['Introduction','The short answer','Part 1','Part 2','Part 3','Part 4','Part 5','Part 6','Part 7','Part 8','One thing to remember','A prayer'],
+        stops=[0].concat($$('article h2[data-t], #a-prayer').map(function(h){return +h.dataset.t})),
+        heard=stops.map(function(){return 0}), from=null, played=false;
+    au.addEventListener('play',function(){if(!played){played=true; count('Pressed play')}});
+    /* a part counts once 15 seconds of it have played; skipping over it does not */
+    au.addEventListener('seeking',function(){from=null});
+    au.addEventListener('timeupdate',function(){
+      if(au.seeking) return;
+      var to=au.currentTime, start=from; from=to;
+      if(start===null||to<=start) return;
+      stops.forEach(function(s,i){
+        var end=i+1<stops.length?stops[i+1]:Infinity, before=heard[i];
+        heard[i]+=Math.max(0,Math.min(to,end)-Math.max(start,s));
+        if(before<15&&heard[i]>=15) count('Listened '+('0'+(i+1)).slice(-2)+' '+(names[i]||'Section'));
+      });
+    });
+    au.addEventListener('ended',function(){if(heard[heard.length-1]>=15) count('Listened to the end')});
+  })();
+
   /* lock screen and headphone controls */
   if('mediaSession' in navigator){
     if(window.MediaMetadata) navigator.mediaSession.metadata=new MediaMetadata({title:document.title});
