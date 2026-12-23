@@ -199,8 +199,9 @@
   if(window.ResizeObserver) new ResizeObserver(function(){root.style.setProperty('--player',bar.offsetHeight+'px')}).observe(bar);
 
   /* visitor counts (Umami, no cookies): visits, plays, and which parts were really listened to; live site only */
+  var counting=false; /* paused while the site is being worked on; set to true to count again */
   (function(){
-    if(['assyrian.co','www.assyrian.co'].indexOf(location.hostname)<0) return;
+    if(!counting||['assyrian.co','www.assyrian.co'].indexOf(location.hostname)<0) return;
     var queue=[], js=document.createElement('script');
     function count(name){
       if(queue) queue.push(name);
