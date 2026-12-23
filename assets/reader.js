@@ -5,9 +5,8 @@
 
   /* display settings */
   var sizes=[16,17.5,19,21,23.5,26], size=get('size')===null?2:+get('size');
-  var dark=window.matchMedia('(prefers-color-scheme: dark)');
   function paint(){
-    var theme=get('theme')||(dark.matches?'dark':'light'), font=get('font')||'serif';
+    var theme=get('theme')||'light', font=get('font')||'serif';
     root.dataset.theme=theme; root.dataset.font=font; root.style.setProperty('--size',sizes[size]+'px');
     $$('[data-set-theme]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setTheme===theme)});
     $$('[data-set-font]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setFont===font)});
@@ -22,7 +21,6 @@
   $('#smaller').onclick=function(){resize(-1)}; $('#bigger').onclick=function(){resize(1)};
   $$('[data-set-theme]').forEach(function(b){b.onclick=function(){set('theme',b.dataset.setTheme);paint()}});
   $$('[data-set-font]').forEach(function(b){b.onclick=function(){set('font',b.dataset.setFont);paint()}});
-  if(dark.addEventListener) dark.addEventListener('change',paint);
 
   var aa=$('#aa'), panel=$('#panel'), menu=$('#menu');
   function showPanel(on){panel.hidden=!on; aa.setAttribute('aria-expanded',on)}
