@@ -190,7 +190,9 @@ article [data-t].playing .hplay span{font-weight:700}
 [lang=fa] .hero h1{letter-spacing:0;line-height:1.5}
 [lang=fa] article{line-height:2.05}
 [lang=fa] article h2,[lang=fa] article h3,[lang=fa] article h4{line-height:1.6;letter-spacing:0}
-[lang=fa] em{font-style:normal}
+/* emphasis is a little heavier instead of slanted; prayers keep the ordinary weight */
+[lang=fa] em{font-style:normal;font-weight:600}
+[lang=fa] em.voice{font-weight:inherit}
 [lang=fa] .player .buttons button,[lang=fa] .player .track,[lang=fa] .meter,[lang=fa] #listen span{font-variant-numeric:normal}
 [lang=fa] article ol{list-style-type:persian}
 
