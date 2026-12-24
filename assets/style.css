@@ -71,38 +71,49 @@ button:hover,select:hover{border-color:var(--accent)}
 
 main{margin-inline-start:var(--side);padding:var(--top) 0 4rem}
 .col{max-width:calc(34em + 3rem);margin:0 auto;padding:0 1.5rem;font-size:var(--size)}
-/* the opening: one star over deep water. Its light comes down, makes a cross where it meets the surface, and reaches the very bottom */
-.hero{--rise:clamp(290px,47svh,460px);--star:calc(var(--rise)*.12);--water:calc(var(--rise)*.43);position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;margin-bottom:3.25rem;padding-bottom:2.25rem;text-align:center;color:#fff;
-  background:radial-gradient(circle calc(var(--rise)*.34) at 50% var(--star),#8fbaf53d,#8fbaf514 45%,transparent),radial-gradient(46% calc(var(--rise)*.4) at 50% var(--water),#8fbaf52e,transparent),linear-gradient(var(--night),var(--dusk)) 0 0/100% var(--water) no-repeat,linear-gradient(var(--sea) var(--water),var(--deep2) var(--rise),color-mix(in srgb,var(--deep2) 62%,#000))}
-.hero header{display:contents}
-.hero h1{box-sizing:border-box;order:1;display:grid;grid-template-columns:1fr 1fr;column-gap:.62em;align-items:center;width:100%;height:var(--water);margin:0;padding-top:calc(var(--star) + .1em);font-size:min(calc(var(--rise)*.155),13.5vw);line-height:1.1;font-weight:600;letter-spacing:-.015em}
-.hero h1 span:first-child{justify-self:end}
-.hero h1 span:last-child{justify-self:start}
-.hero h1::before{content:"";position:absolute;z-index:-1;left:50%;top:var(--star);width:calc(var(--rise)*.15);aspect-ratio:1;translate:-50% -50%;filter:drop-shadow(0 0 10px #ffffffb3);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C51.500 38 62 48.500 100 50C62 51.500 51.500 62 50 100C48.500 62 38 51.500 0 50C38 48.500 48.500 38 50 0Z' fill='white'/%3E%3C/svg%3E") center/contain no-repeat}
-.hero::before,.hero::after,.dive::before,.dive::after{content:"";position:absolute;z-index:-1;left:50%;translate:-50% 0}
-.hero::before{top:var(--star);width:3px;height:calc(var(--rise) - var(--star));border-radius:3px;background:linear-gradient(#fff,#ffffff80 20%,#ffffff80 34%,#fff 44%,#ffffffd9 75%,#ffffff80);box-shadow:0 0 12px #8fbaf580}
-.hero::after{top:calc(var(--water) - 1.5px);width:calc(var(--rise)*.62);height:3px;background:linear-gradient(90deg,transparent,#fff 36%,#fff 64%,transparent)}
-.dive{order:2;width:100%;padding-top:calc(var(--rise) - var(--water) + .5rem);font-family:var(--ui)}
-.dive::before{top:calc(var(--water) - var(--rise)*.12);width:calc(var(--rise)*.4);height:calc(var(--rise)*.78);background:radial-gradient(closest-side,#a9ccff4d,#a9ccff1a 55%,transparent)}
-.dive::after{top:calc(var(--rise) - 22px);width:min(calc(var(--rise)*.8),86vw);height:44px;background:radial-gradient(closest-side,#d6e6ff8c,#a9ccff29 50%,transparent)}
+/* the opening: one star over deep water, set to the side. Its light makes a cross at the surface, goes down through the dark, and comes out beside the first words of the essay, white on the water and red on the page.
+   --x is how far the light stands from the edge of the text column, --in how far the words step in to clear it */
+:root{--x:3rem;--in:5.4rem;--arm:2.9rem;--pad:1.5rem;--gap:3rem;--colw:calc(var(--size)*34 + 3rem);--light:calc(max(0px,(100% - var(--colw))/2) + var(--pad) + var(--x))}
+.hero{--star:3.5rem;--water:7.3rem;position:relative;isolation:isolate;overflow:hidden;margin-bottom:var(--gap);padding-bottom:1.35rem;color:#fff;
+  background:linear-gradient(var(--night),var(--dusk)) 0 0/100% var(--water) no-repeat,linear-gradient(var(--sea) var(--water),var(--deep2) 82%,color-mix(in srgb,var(--deep2) 72%,#000))}
+.hero .col{padding-inline-start:calc(var(--pad) + var(--in))}
+.hero header{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.25rem}
+.hero h1{box-sizing:border-box;flex:0 0 100%;display:flex;gap:.24em;align-items:center;height:var(--water);margin-block:0;padding-top:.05em;font-size:3.9rem;line-height:1.1;font-weight:600;letter-spacing:-.015em}
+.hero h1::before,.hero::before,.hero::after,.dive::before{content:"";position:absolute;z-index:-1;inset-inline-start:var(--light)}
+.hero h1::before{top:calc(var(--star) - 1.45rem);width:2.9rem;height:2.9rem;margin-inline-start:-1.45rem;filter:drop-shadow(0 0 9px #ffffffb3);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C51.500 38 62 48.500 100 50C62 51.500 51.500 62 50 100C48.500 62 38 51.500 0 50C38 48.500 48.500 38 50 0Z' fill='white'/%3E%3C/svg%3E") center/contain no-repeat}
+.hero::before{top:var(--star);bottom:0;width:3px;margin-inline-start:-1.5px;background:#fff;box-shadow:0 0 12px #8fbaf580}
+.hero::after{top:calc(var(--water) - 1.5px);width:calc(var(--arm)*2);height:3px;margin-inline-start:calc(var(--arm)*-1);background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent)}
+.dive::before{top:-3rem;bottom:-5rem;width:15rem;margin-inline-start:-7.5rem;background:radial-gradient(closest-side,#a9ccff4d,#a9ccff1a 50%,transparent)}
 .dive svg{display:none}
-.dive .stops{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;font-size:15px;line-height:1.35}
-.dive .stops a{display:block;text-decoration:none;color:var(--stop);padding:.5rem .25rem;border-radius:10px;text-wrap:balance;transition:background-color .15s}
-.dive .stops a:hover{background:#ffffff1a}
-.dive .stops strong{display:block;color:#fff;font-size:16px;margin-bottom:.1rem}
+.meta{flex:1 1 17rem;font:15px/1.5 var(--ui);color:var(--stop);margin-block:0;text-wrap:pretty}
+.dive{padding-top:.85rem;font-family:var(--ui)}
+.dive .stops{font-size:15px;line-height:1.35}
+.dive .stops a{position:relative;display:flex;width:fit-content;min-height:1.95rem;align-items:center;text-decoration:none;color:var(--stop)}
+.dive .stops a:hover{color:#fff;text-decoration:underline}
+.dive .stops strong{min-width:7.6rem;color:#fff}
+.dive .stops a::before{content:"";position:absolute;inset-inline-start:calc(var(--x) - var(--in) - 4px);top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px #a9ccff}
 .hero :focus-visible{outline-color:#fff}
-.meta{order:4;padding:0 1.2rem;font:15px/1.5 var(--ui);color:var(--stop);margin:0;text-wrap:balance}
+article>p:first-child{position:relative;padding-inline-start:var(--in)}
+article>p:first-child::before{content:"";position:absolute;top:calc(var(--gap)*-1);bottom:.4em;inset-inline-start:calc(var(--x) - 1.5px);width:3px;background:var(--rubric);clip-path:polygon(0 0,100% 0,100% 30%,50% 100%,0 30%)}
+@media (min-width:1200px){
+  :root{--x:-4.6rem;--in:0px;--arm:3.6rem}
+  .dive .stops strong{min-width:8.4rem}
+}
 @media (prefers-reduced-motion:no-preference){
-  .hero h1::before{animation:appear 2s ease-out both}
-  .hero::before{animation:descend 6s .7s cubic-bezier(.45,.05,.35,1) both}
-  .hero::after{animation:reach 3s 2.9s var(--calm) both}
-  .dive::before{animation:appear 4s 3.4s ease-out both}
-  .dive::after{animation:appear 3.5s 5.4s ease-out both}
+  .hero h1::before{animation:appear 1.6s ease-out both}
+  .hero::before{animation:descend 3.4s .6s cubic-bezier(.5,.1,.75,.8) both}
+  .hero::after{animation:reach 2.4s 1.7s var(--calm) both}
+  .dive::before{animation:appear 3s 2.2s ease-out both}
+  .dive .stops a::before{animation:appear .7s 2.9s ease-out both}
+  .dive .stops a:nth-child(2)::before{animation-delay:3.2s}
+  .dive .stops a:nth-child(3)::before{animation-delay:3.5s}
+  article>p:first-child::before{animation:emerge 2.6s 4s cubic-bezier(.2,.5,.3,1) both}
 }
 @keyframes appear{from{opacity:0}}
-@keyframes descend{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes descend{from{clip-path:inset(0 -14px 100% -14px)}to{clip-path:inset(0 -14px)}}
 @keyframes reach{from{opacity:0;scale:0 1}}
-#listen{order:3;display:inline-flex;align-items:center;gap:.65rem;margin:1.1rem 0 .9rem;min-height:3.25rem;padding:0 1.6rem;border-radius:999px;background:var(--cta);border:0;color:#fff;font:700 17px var(--ui);box-shadow:0 1px 2px #0003}
+@keyframes emerge{from{transform:scaleY(0);transform-origin:top}to{transform-origin:top}}
+#listen{display:flex;align-items:center;gap:.65rem;margin:.4rem 0 0;min-height:3.1rem;padding:0 1.6rem;border-radius:999px;background:var(--cta);border:0;color:#fff;font:700 17px var(--ui);box-shadow:0 1px 2px #0003}
 #listen:hover{background:color-mix(in srgb,var(--cta) 88%,#000)}
 #listen::before,.hplay::before{content:"";flex:none;width:.8em;height:.9em;background:currentColor;-webkit-mask:var(--tri) center/contain no-repeat;mask:var(--tri) center/contain no-repeat}
 .sounding #listen::before{-webkit-mask-image:var(--bars);mask-image:var(--bars)}
@@ -201,6 +212,7 @@ article [data-t].playing .hplay span{font-weight:700}
 :root[lang=fa][data-font=sans]{--body:VazirFa,Atkinson,system-ui,sans-serif}
 [lang=fa] .progress::after{transform-origin:right}
 [lang=fa] .col{font-size:calc(var(--size) * 1.08)}
+:root[lang=fa]{--colw:calc(var(--size)*36.72 + 3rem)}
 [lang=fa] .hero h1{letter-spacing:0;line-height:1.5}
 [lang=fa] article{line-height:2.05}
 [lang=fa] article h2,[lang=fa] article h3,[lang=fa] article h4{line-height:1.6;letter-spacing:0}
@@ -227,13 +239,14 @@ article [data-t].playing .hplay span{font-weight:700}
   body.open .top{z-index:14}
   body.open .player{z-index:14}
   main{margin-inline-start:0;padding-bottom:3rem}
+  :root{--pad:1.2rem}
   .col{padding:0 1.2rem}
 }
 @media (max-width:600px){
-  .hero{margin-bottom:2.5rem}
-  .dive .stops a{padding-inline:0}
-  .dive .stops strong{font-size:15px}
-  .dive .stops{font-size:14px;margin-inline:-.4rem}
+  :root{--x:1.5rem;--in:3.05rem;--arm:2.45rem;--gap:2.4rem}
+  .hero{--star:2.9rem;--water:5.9rem;padding-bottom:1.1rem}
+  .hero h1{font-size:min(3rem,12.6vw)}
+  .hero h1::before{top:calc(var(--star) - 1.05rem);width:2.1rem;height:2.1rem;margin-inline-start:-1.05rem}
   article{line-height:1.68}
   article h2{font-size:1.45em;margin-top:2.7em}
   article h3{font-size:1.18em;margin-top:2em}
@@ -250,6 +263,10 @@ article [data-t].playing .hplay span{font-weight:700}
   .player select{padding:0 1.35rem 0 .6rem;background-position:right .5rem center}
 }
 @media (max-width:370px){
+  :root{--x:1.3rem;--in:2.7rem;--arm:2.3rem}
+  #listen{padding:0 1.1rem;font-size:16px;white-space:nowrap}
+  .dive .stops{font-size:14px}
+  .dive .stops strong{min-width:6.4rem}
   .player{column-gap:.25rem;padding-left:.45rem;padding-right:.45rem}
   .player .buttons{gap:.2rem}
   .player .buttons button{min-width:2.35rem;font-size:14px}
@@ -257,4 +274,4 @@ article [data-t].playing .hplay span{font-weight:700}
   .player select{font-size:14px;padding:0 1.2rem 0 .45rem;background-position:right .35rem center}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-@media print{.lang,.side,.top,.player,.progress,.dive,#listen,.hplay{display:none}main{margin:0;padding:0}.hero,.takeaway{background:none;color:#000}.hero::before,.hero::after,.hero h1::before{display:none}.hero h1{display:block;height:auto;padding:0;margin-bottom:.4em}.meta{color:#000}}
+@media print{.lang,.side,.top,.player,.progress,.dive,#listen,.hplay{display:none}main{margin:0;padding:0}.hero,.takeaway{background:none;color:#000}.hero::before,.hero::after,.hero h1::before,article>p:first-child::before{display:none}.hero h1{height:auto;padding:0;margin-bottom:.4em}.hero .col{padding-inline-start:var(--pad)}article>p:first-child{padding-inline-start:0}.meta{color:#000}}
