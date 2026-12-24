@@ -30,6 +30,14 @@ button:hover,select:hover{border-color:var(--accent)}
 .top>button{background:none;border-color:transparent}
 .top>button:hover,.top>button[aria-expanded=true]{background:var(--panel);border-color:transparent}
 #menu{display:none}
+/* the way back to the top: the star and cross of the opening, small. It comes in once the opening has gone by */
+.home{flex:none;display:flex;align-items:center;gap:.45rem;min-height:2.5rem;padding:0 .75rem;margin-inline-start:-.5rem;border-radius:8px;color:var(--ink);text-decoration:none;opacity:0;visibility:hidden;transition:opacity .25s,background-color .15s}
+.below .home{opacity:1;visibility:inherit}
+.home:hover{background:var(--panel)}
+.home svg{flex:none;width:1.25rem;height:1.75rem;overflow:visible}
+.home .cross{fill:none;stroke:var(--rubric);stroke-width:2;stroke-linecap:round}
+.home .star{fill:var(--accent);transform-origin:10px 6px;transition:transform .5s var(--calm)}
+.home:hover .star{transform:rotate(90deg) scale(1.2)}
 
 .panel{position:absolute;inset-inline-end:1rem;top:calc(var(--top) + .4rem);width:20rem;max-width:calc(100vw - 1.5rem);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem;box-shadow:0 14px 40px #0a234733}
 .panel[hidden]{display:none}
@@ -70,20 +78,23 @@ button:hover,select:hover{border-color:var(--accent)}
 #side a.now::after{background:linear-gradient(var(--blood) var(--p,0%),var(--rail) var(--p,0%))}
 
 /* the page is not quite flat: cool light under the water at the top, the first light of morning behind the prayer at the end */
-main{margin-inline-start:var(--side);padding:var(--top) 0 5rem;
+main{container-type:inline-size;font-size:var(--fs);margin-inline-start:var(--side);padding:var(--top) 0 5rem;
   background:linear-gradient(var(--wash) 14rem,transparent) 0 0/100% 48rem no-repeat,radial-gradient(75% 100% at 50% 100%,color-mix(in srgb,var(--dawn) var(--warm,24%),transparent),transparent) 0 100%/100% 38rem no-repeat}
 :root[data-theme=dark]{--warm:17%}
-.col{max-width:calc(34em + 3rem);margin:0 auto;padding:0 1.5rem;font-size:var(--fs)}
+.col{max-width:var(--colw);margin:0 auto;padding:0 var(--pad);font-size:var(--fs)}
 /* the opening: one star over deep water, set to the side. Its light makes a cross at the surface, and goes down until the dark takes it.
-   --x is how far the light stands from the edge of the text column, --in how far the words step in to clear it */
-:root{--x:3rem;--in:5.4rem;--arm:2.9rem;--pad:1.5rem;--gap:3rem;--colw:calc(var(--fs)*34 + 3rem);--light:calc(max(0px,(100% - var(--colw))/2) + var(--pad) + var(--x))}
-.hero{--star:3.5rem;--water:7.3rem;position:relative;isolation:isolate;overflow:hidden;margin-bottom:var(--gap);padding-bottom:1.6rem;color:#fff;
+   everything is measured from the room there really is, so it holds at any window and text size:
+   --room is the space beside the text; --start is where the title begins, in line with the text when the star fits beside it and stepped in when it does not;
+   --light is where the star stands, always inside --start */
+:root{--pad:1.5rem;--gap:3rem;--colw:calc(var(--fs)*34 + var(--pad)*2);--room:calc(max(0px,(100% - var(--colw))/2) + var(--pad));
+  --start:max(var(--room),clamp(3.9rem,2.3rem + 8vw,6.2rem));--light:calc(var(--start) - clamp(1.5rem,var(--start)*.37,4.6rem));--arm:clamp(2.2rem,1.6rem + var(--start)*.2,3.6rem);--spark:clamp(2.1rem,var(--start)*.45,2.9rem)}
+.hero{--title:clamp(2.5rem,min(12.5vw,2.25rem + 3.2vw),3.9rem);--star:calc(var(--title)*.667 + .9rem);--water:calc(var(--title)*1.55 + 1.25rem);position:relative;isolation:isolate;overflow:hidden;margin-bottom:var(--gap);padding-bottom:1.6rem;color:#fff;
   background:linear-gradient(var(--night),var(--dusk)) 0 0/100% var(--water) no-repeat,linear-gradient(var(--sea) var(--water),var(--deep2) 82%,color-mix(in srgb,var(--deep2) 72%,#000))}
-.hero .col{padding-inline-start:calc(var(--pad) + var(--in))}
+.hero .col{max-width:none;padding-inline:var(--start) var(--room)}
 .hero header{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.25rem}
-.hero h1{box-sizing:border-box;flex:0 0 100%;display:flex;gap:.24em;align-items:center;height:var(--water);margin-block:0;padding-top:.05em;font-size:3.9rem;line-height:1.1;font-weight:600;letter-spacing:-.015em}
+.hero h1{box-sizing:border-box;flex:0 0 100%;display:flex;gap:.24em;align-items:center;height:var(--water);margin-block:0;padding-top:.05em;font-size:var(--title);line-height:1.1;font-weight:600;letter-spacing:-.015em}
 .hero h1::before,.hero::before,.hero::after,.why::before{content:"";position:absolute;z-index:-1;inset-inline-start:var(--light)}
-.hero h1::before{top:calc(var(--star) - 1.45rem);width:2.9rem;height:2.9rem;margin-inline-start:-1.45rem;filter:drop-shadow(0 0 9px #ffffffb3);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C51.500 38 62 48.500 100 50C62 51.500 51.500 62 50 100C48.500 62 38 51.500 0 50C38 48.500 48.500 38 50 0Z' fill='white'/%3E%3C/svg%3E") center/contain no-repeat}
+.hero h1::before{top:var(--star);width:var(--spark);aspect-ratio:1;margin-inline-start:calc(var(--spark)/-2);translate:0 -50%;filter:drop-shadow(0 0 9px #ffffffb3);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C51.500 38 62 48.500 100 50C62 51.500 51.500 62 50 100C48.500 62 38 51.500 0 50C38 48.500 48.500 38 50 0Z' fill='white'/%3E%3C/svg%3E") center/contain no-repeat}
 .hero::before{top:var(--star);bottom:.5rem;width:3px;margin-inline-start:-1.5px;background:linear-gradient(#fff 50%,#fff0);filter:drop-shadow(0 0 6px #8fbaf599)}
 .hero::after{top:calc(var(--water) - 1.5px);width:calc(var(--arm)*2);height:3px;margin-inline-start:calc(var(--arm)*-1);background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent)}
 .why::before{top:-3rem;bottom:-5rem;width:15rem;margin-inline-start:-7.5rem;background:radial-gradient(closest-side,#a9ccff4d,#a9ccff1a 50%,transparent)}
@@ -92,9 +103,6 @@ main{margin-inline-start:var(--side);padding:var(--top) 0 5rem;
 .why{flex:0 0 100%;margin:.3rem 0 .6rem;font:italic 400 1.4rem/1.4 var(--body);color:#fff;text-wrap:balance}
 [dir=rtl] .why{font-style:normal;line-height:1.75}
 .hero :focus-visible{outline-color:#fff}
-@media (min-width:1260px){
-  :root{--x:-4.6rem;--in:0px;--arm:3.6rem}
-}
 @media (prefers-reduced-motion:no-preference){
   .hero h1::before{animation:appear 1.6s ease-out both}
   .hero::before{animation:descend 3.4s .6s cubic-bezier(.5,.1,.75,.8) both}
@@ -164,7 +172,8 @@ article [data-t]{cursor:pointer;padding-inline-end:2.9rem}
 article [data-t]:hover .hplay{border-color:var(--accent)}
 article [data-t].playing .hplay{background:var(--cta);border-color:var(--cta);color:#fff}
 article [data-t].playing .hplay span{font-weight:700}
-@media (min-width:1260px){
+/* em is the size of the text here, so larger text asks for a wider page before the marks move out */
+@container (min-width:calc(34em + 10.8rem)){
   /* room for the marks to hang in the margin, clear of the words */
   article>[data-t]{padding-inline-end:0}
   article>[data-t] .hplay{right:calc(100% + .9rem);background:none}
@@ -196,20 +205,20 @@ article [data-t].playing .hplay span{font-weight:700}
 [lang=fa] .player .buttons button,[lang=fa] .player .track,[lang=fa] .meter,[lang=fa] #listen span{font-variant-numeric:normal}
 [lang=fa] article ol{list-style-type:persian}
 
-/* on phones the two buttons become marks, a list and Aa, so that every language stays one tap away; their names are still read aloud */
-@media (max-width:460px){
+/* on phones the buttons become marks, a list, the star and Aa, so that every language stays one tap away; their names are still read aloud */
+@media (max-width:560px){
   .lang a{padding:0 .55rem}
   .top .where{visibility:hidden}
-  .top #menu,.top #aa{flex:none;display:flex;align-items:center;justify-content:center;width:2.6rem;padding:0;font-size:0}
+  .top #menu,.top #aa,.top .home{flex:none;gap:0;display:flex;align-items:center;justify-content:center;width:2.6rem;padding:0;font-size:0}
   #menu::before{content:"";width:1.3rem;height:1.3rem;background:currentColor;--list:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 4.500h11M7 10h11M7 15.500h11M2.500 4.500h.01M2.500 10h.01M2.500 15.500h.01' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");-webkit-mask:var(--list) center/contain no-repeat;mask:var(--list) center/contain no-repeat}
   [dir=rtl] #menu::before{transform:scaleX(-1)}
   #aa::before{content:"Aa";content:"Aa"/"";font:600 1.2rem/1 Literata,Georgia,serif}
 }
 @media (max-width:960px){
-  :root{--top:3rem}
+  :root{--top:3rem;--pad:1.2rem}
   .top{inset-inline-start:0;gap:.35rem;padding:0 .5rem;transition:transform .28s var(--calm),visibility .28s}
   .progress{inset-inline-start:0;transition:transform .28s var(--calm)}
-  .top>button{padding:0 .65rem}
+  .top>button,.home{padding:0 .65rem;margin:0}
   .lang a{min-height:1.95rem}
   /* reading down puts the bar away; any scroll up brings it back */
   .tucked .top:not(:focus-within){transform:translateY(-100%);visibility:hidden}
@@ -222,18 +231,16 @@ article [data-t].playing .hplay span{font-weight:700}
   body.open .top{z-index:14}
   body.open .player{z-index:14}
   main{margin-inline-start:0;padding-bottom:3rem}
-  :root{--pad:1.2rem}
-  .col{padding:0 1.2rem}
 }
 @media (max-width:600px){
-  :root{--x:1.5rem;--in:3.05rem;--arm:2.45rem;--gap:2.4rem;--k:.95}
+  :root{--gap:2.4rem;--k:.95}
   :root[dir=rtl]{--k:1.02}
-  .hero{--star:2.9rem;--water:5.9rem;padding-bottom:1.1rem}
-  .hero h1{font-size:min(3rem,12.6vw)}
-  .hero h1::before{top:calc(var(--star) - 1.05rem);width:2.1rem;height:2.1rem;margin-inline-start:-1.05rem}
+  .hero{padding-bottom:1.1rem}
   article{line-height:1.68}
   article h2{font-size:1.45em;margin-top:2.7em}
   article h3{font-size:1.18em;margin-top:2em}
+}
+@media (max-width:760px){
   .player{grid-template:"label label" auto "track track" auto "buttons speed" auto/1fr auto;padding:.3rem .6rem calc(.45rem + env(safe-area-inset-bottom));column-gap:.35rem}
   .player:not(.begun) .label{display:none}
   .player .label{font-size:14px;padding-top:.15rem}
@@ -244,7 +251,6 @@ article [data-t].playing .hplay span{font-weight:700}
   .player select{padding:0 1.35rem 0 .6rem;background-position:right .5rem center}
 }
 @media (max-width:370px){
-  :root{--x:1.3rem;--in:2.7rem;--arm:2.3rem}
   #listen{padding:0 1.1rem;font-size:16px;white-space:nowrap}
   .why{font-size:1.2rem}
   .player{column-gap:.25rem;padding-left:.45rem;padding-right:.45rem}
@@ -253,5 +259,10 @@ article [data-t].playing .hplay span{font-weight:700}
   .player .buttons #play{font-size:15px;min-width:3.4rem}
   .player select{font-size:14px;padding:0 1.2rem 0 .45rem;background-position:right .35rem center}
 }
+@media (max-width:365px){
+  .top{gap:.15rem;padding:0 .3rem}
+  .top #menu,.top #aa,.top .home{width:2.2rem}
+  .lang a{padding:0 .4rem}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-@media print{:root,:root[data-theme]{--bg:#fff;--ink:#000;--rubric:#880d10;color-scheme:light}main{background:none}.lang,.side,.top,.player,.progress,#listen,.hplay{display:none}main{margin:0;padding:0}.hero{background:none;color:#000}.hero::before,.hero::after,.hero h1::before,.why::before{display:none}.hero h1{height:auto;padding:0;margin-bottom:.4em}.hero .col{padding-inline-start:var(--pad)}.meta,.why{color:#000}}
+@media print{:root,:root[data-theme]{--bg:#fff;--ink:#000;--rubric:#880d10;color-scheme:light}main{background:none}.lang,.side,.top,.player,.progress,#listen,.hplay{display:none}main{margin:0;padding:0}.hero{background:none;color:#000}.hero::before,.hero::after,.hero h1::before,.why::before{display:none}.hero h1{height:auto;padding:0;margin-bottom:.4em}.hero .col{padding-inline:var(--pad)}.meta,.why{color:#000}}

@@ -26,11 +26,7 @@
     $('#smaller').disabled=size===0; $('#bigger').disabled=size===sizes.length-1;
   }
   if(dusk.addEventListener) dusk.addEventListener('change',paint);
-  function resize(d){
-    var h=current, top=h&&h.getBoundingClientRect().top;
-    size=Math.max(0,Math.min(sizes.length-1,size+d)); set('size',size); paint();
-    if(h&&scrollY>400) scrollBy({top:h.getBoundingClientRect().top-top,behavior:'instant'});
-  }
+  function resize(d){size=Math.max(0,Math.min(sizes.length-1,size+d)); set('size',size); paint()}
   $('#smaller').onclick=function(){resize(-1)}; $('#bigger').onclick=function(){resize(1)};
   $$('[data-set-theme]').forEach(function(b){b.onclick=function(){set('theme',b.dataset.setTheme);paint()}});
   $$('[data-set-font]').forEach(function(b){b.onclick=function(){set('font',b.dataset.setFont);paint()}});
@@ -55,6 +51,7 @@
     var i=-1; for(var n=0;n<heads.length;n++){ if(heads[n].getBoundingClientRect().top<140) i=n; }
     var max=document.documentElement.scrollHeight-innerHeight;
     $('.progress').style.setProperty('--r',max>0?Math.min(1,scrollY/max):0);
+    root.classList.toggle('below',scrollY>160);
     var h=i<0?null:heads[i]; if(h===current) return; current=h;
     $$('.side li.on').forEach(function(l){l.classList.remove('on')});
     links.forEach(function(a){a.classList.remove('on');a.removeAttribute('aria-current')});
@@ -107,6 +104,31 @@
     if(Math.abs(y-turn)>(down?24:12)){root.classList.toggle('tucked',down); turn=y}
   },{passive:true});
 
+  /* keep the reader's place. When the text reflows (window resized, phone turned, other text size or typeface)
+     the line that was under the top bar goes back there. Only the reader's own scrolling moves the place */
+  var blocks=$$('article p,article li,article h2,article h3,article h4'), line=90, place=null, put=-1, article=$('article'), across=article.offsetWidth;
+  function mark(){
+    /* a new width means the text has just moved: keep() below puts it right first */
+    if(Math.abs(scrollY-put)<2||article.offsetWidth!==across) return;
+    put=-1;
+    var lo=0, hi=blocks.length;
+    while(lo<hi){var mid=(lo+hi)>>1; if(blocks[mid].getBoundingClientRect().top<=line) lo=mid+1; else hi=mid}
+    if(!lo){place=null; return}
+    var b=blocks[lo-1], r=b.getBoundingClientRect();
+    place={block:b, part:Math.min(1,(line-r.top)/r.height), past:Math.max(0,line-r.bottom)};
+  }
+  function keep(){
+    across=article.offsetWidth; if(!place) return;
+    var r=place.block.getBoundingClientRect(), off=r.top+r.height*place.part+place.past-line;
+    if(Math.abs(off)>1) scrollBy({top:off,behavior:'instant'});
+    put=turn=scrollY; spy();
+  }
+  addEventListener('scroll',mark,{passive:true});
+  if(window.ResizeObserver){var reflow=new ResizeObserver(keep); reflow.observe(article); reflow.observe($('.hero'))}
+  /* the contents drawer belongs to the narrow page; put it away when the page widens */
+  var wide=matchMedia('(min-width:961px)');
+  if(wide.addEventListener) wide.addEventListener('change',function(){showMenu(false)});
+
   /* audio */
   var au=$('#audio'), play=$('#play'), seek=$('#seek'), now=$('#now'), dur=$('#dur'), speed=$('#speed'), dragging=false, saved=get('av')===$('#audio').getAttribute('src')?+get('at')||0:0, last=0, pending=null;
   au.removeAttribute('controls');
@@ -122,10 +144,11 @@
   }
   au.addEventListener('loadedmetadata',ready); if(au.readyState>0) ready();
   au.playbackRate=+get('speed')||1; speed.value=String(au.playbackRate);
-  play.onclick=function(){ if(au.paused){au.play().catch(function(){play.textContent=W.retry})} else au.pause() };
+  play.onclick=function(){ if(au.paused) start(); else au.pause() };
   au.onplay=function(){play.textContent=W.pause}; au.onpause=function(){play.textContent=W.play;set('at',au.currentTime)};
   au.onended=function(){set('at',0)};
-  au.onerror=function(){play.textContent=W.retry; au.load()};
+  /* if the recording cannot be reached, wait for the listener to try again, then go on from the same spot */
+  au.onerror=function(){play.textContent=W.retry};
   au.ontimeupdate=function(){ if(dragging) return; seek.value=au.currentTime; show(au.currentTime); if(Math.abs(au.currentTime-last)>5){last=au.currentTime;set('at',last)} };
   seek.oninput=function(){dragging=true; show(+seek.value)};
   seek.onchange=function(){au.currentTime=+seek.value; dragging=false; set('at',seek.value)};
@@ -140,7 +163,7 @@
   var bar=$('.player');
   var marks=$$('article [data-t]'), playing=null, listen=$('#listen'), say=$('#say'), idle=say.textContent, idleTitle=$('#nowTitle').textContent, title=$('#nowTitle');
   marks.forEach(function(h){var c=h.cloneNode(true); c.querySelectorAll('.hplay,.part').forEach(function(x){x.remove()}); h.dataset.name=c.textContent.trim()});
-  function start(){au.play().catch(function(){play.textContent=W.retry})}
+  function start(){if(au.error){pending=+seek.value; au.load()} au.play().catch(function(){play.textContent=W.retry})}
   function seekTo(s){
     saved=0; if(au.readyState<1) pending=s; else au.currentTime=s;
     seek.value=s; show(s); set('at',s); sync(s);
