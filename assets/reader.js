@@ -118,7 +118,7 @@
   var links=$$('.side a'), heads=links.map(function(a){return document.getElementById(a.hash.slice(1))}), current=null, ticking=false;
   function spy(){
     ticking=false;
-    var i=-1; for(var n=0;n<heads.length;n++){ if(heads[n].getBoundingClientRect().top<140) i=n; }
+    var i=-1; for(var n=0;n<heads.length;n++){ if(heads[n].getBoundingClientRect().top<165) i=n; }
     var max=document.documentElement.scrollHeight-innerHeight;
     $('.progress').style.setProperty('--r',max>0?Math.min(1,scrollY/max):0);
     root.classList.toggle('below',scrollY>160);

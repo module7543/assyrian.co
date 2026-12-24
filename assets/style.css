@@ -169,7 +169,7 @@ article h2,article h3,article h4{position:relative;color:var(--head);font-family
 /* each part begins at a thin line, with blue light fading down from it into the page and the cross standing on it at the far side.
    It is one background behind the heading, so nothing is moved by it, and it asks nothing of the article */
 article{isolation:isolate}
-article h2{font-size:1.85em;line-height:1.14;letter-spacing:-.005em;margin:3.7em 0 .65em;scroll-margin-top:2.6rem;--side-room:max(1rem,(100cqw - 34em/1.85)/2 - .2rem);--cx:calc(100% - var(--side-room))}
+article h2{font-size:1.85em;line-height:1.14;letter-spacing:-.005em;margin:3.7em 0 .65em;scroll-margin-top:5rem;--side-room:max(1rem,(100cqw - 34em/1.85)/2 - .2rem);--cx:calc(100% - var(--side-room))}
 article h2::after{content:"";position:absolute;z-index:-1;top:calc(-2.4rem - 50px);height:22rem;left:50%;width:100cqw;translate:-50% 0;
   background:var(--mark) var(--cx) 0/48px 112px no-repeat,linear-gradient(var(--line1),var(--line1)) 0 50px/100% 1px no-repeat,linear-gradient(var(--fall),transparent) 0 50px/100% calc(100% - 50px) no-repeat}
 [dir=rtl] article h2{--side-room:max(1rem,(100cqw - 34em/1.6)/2 - .2rem);--cx:var(--side-room)}
