@@ -7,28 +7,25 @@
   function set(k,v){try{localStorage.setItem(key(k),v)}catch(e){}}
   function num(s){return fa?String(s).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]}):String(s)}
 
-  /* the prayer belongs in its own panel after the closing card */
-  var prayer=$('.takeaway .prayer');
-  if(prayer){
-    while(prayer.nextSibling) prayer.appendChild(prayer.nextSibling);
-    prayer.closest('.takeaway').after(prayer);
-  }
   /* the time beside each heading sits in its own span so it can step back */
   $$('.hplay').forEach(function(b){var s=document.createElement('span'); s.textContent=b.textContent.replace(/[^0-9۰-۹:]/g,''); b.textContent=''; b.appendChild(s)});
 
   /* display settings */
-  var sizes=[16,17.5,19,21,23.5,26], size=get('size')===null?2:+get('size');
+  var sizes=[16,17.5,19,21,23.5,26], size=get('size')===null?3:+get('size');
   /* let the phone's own browser bar take the page colour */
   var tint=document.head.appendChild(document.createElement('meta')); tint.name='theme-color';
+  /* Auto follows the device, and changes with it, until the reader picks a background */
+  var dusk=matchMedia('(prefers-color-scheme: dark)');
   function paint(){
-    var theme=get('theme')||'light', font=get('font')||'serif';
+    var pick=get('theme')||'auto', theme=pick==='auto'?(dusk.matches?'dark':'light'):pick, font=get('font')||'serif';
     root.dataset.theme=theme; root.dataset.font=font; root.style.setProperty('--size',sizes[size]+'px');
-    $$('[data-set-theme]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setTheme===theme)});
+    $$('[data-set-theme]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setTheme===pick)});
     $$('[data-set-font]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setFont===font)});
-    $('#sizeOut').textContent=num(Math.round(sizes[size]/19*100))+'%';
+    $('#sizeOut').textContent=num(Math.round(sizes[size]/21*100))+'%';
     tint.content=getComputedStyle(root).getPropertyValue('--bg').trim();
     $('#smaller').disabled=size===0; $('#bigger').disabled=size===sizes.length-1;
   }
+  if(dusk.addEventListener) dusk.addEventListener('change',paint);
   function resize(d){
     var h=current, top=h&&h.getBoundingClientRect().top;
     size=Math.max(0,Math.min(sizes.length-1,size+d)); set('size',size); paint();
@@ -79,7 +76,7 @@
   function follow(sec){
     var total=au.duration||+seek.max, live=!au.paused||sec>5, n=-1;
     if(live) while(n+1<heads.length&&+heads[n+1].dataset.t<=sec+0.5) n++;
-    side.classList.toggle('listening',live); meter.hidden=!live;
+    side.classList.toggle('listening',live); 
     if(n!==at){
       at=n;
       links.forEach(function(a,i){a.classList.toggle('now',i===n); a.classList.toggle('heard',i<n); a.style.removeProperty('--p')});
@@ -90,7 +87,7 @@
         if(!side.matches(':hover')) reveal(links[n]);
       }
     }
-    if(!live) return;
+    if(!live){meter.firstElementChild.textContent=''; return}
     meter.firstElementChild.textContent=t(sec)+' '+W.of+' '+t(total);
     meter.style.setProperty('--p',Math.min(100,sec/total*100)+'%');
     if(n<0) return;
@@ -141,7 +138,7 @@
   });
   /* headings and audio */
   var bar=$('.player');
-  var marks=$$('article [data-t]'), playing=null, listen=$('#listen'), idle=listen.textContent.replace(/^[^\w\u0600-\u06FF]+/,''), idleTitle=$('#nowTitle').textContent, title=$('#nowTitle');
+  var marks=$$('article [data-t]'), playing=null, listen=$('#listen'), say=$('#say'), idle=say.textContent, idleTitle=$('#nowTitle').textContent, title=$('#nowTitle');
   marks.forEach(function(h){var c=h.cloneNode(true); c.querySelectorAll('.hplay,.part').forEach(function(x){x.remove()}); h.dataset.name=c.textContent.trim()});
   function start(){au.play().catch(function(){play.textContent=W.retry})}
   function seekTo(s){
@@ -154,7 +151,7 @@
     if(h!==playing){ if(playing) playing.classList.remove('playing'); if(h) h.classList.add('playing'); playing=h; }
     title.textContent=!au.paused?W.playing+(h?h.dataset.name:W.intro):s>5?W.paused+(h?h.dataset.name:W.intro):idleTitle;
     follow(s); bar.classList.toggle('begun',!au.paused||s>5); root.classList.toggle('sounding',!au.paused);
-    listen.textContent=!au.paused?W.lpause:s>5?W.resume+t(s):idle;
+    say.textContent=!au.paused?W.lpause:s>5?W.resume+t(s):idle;
   }
   $('article').addEventListener('click',function(e){
     var h=e.target.closest('[data-t]'); if(!h||String(getSelection())) return;
