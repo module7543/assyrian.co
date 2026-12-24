@@ -13,16 +13,23 @@
 :root[data-font=sans]{--body:Atkinson,system-ui,sans-serif}
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 1rem);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 1rem);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);padding-bottom:calc(var(--player) + env(safe-area-inset-bottom))}
 a{color:var(--accent);text-underline-offset:.18em}
 button,select,input{font:inherit;color:inherit}
 button,select{background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:2.5rem;padding:0 .75rem;cursor:pointer;transition:background-color .15s,border-color .15s}
 button:hover,select:hover{border-color:var(--accent)}
+button:active{opacity:.82}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:#b9d2f2}
+[data-theme=dark] ::selection{background:#31598f}
+.hero ::selection,.player ::selection{background:#ffffff47}
+/* light letters on dark come out heavier on some screens; this evens them */
+.hero,.player,[data-theme=dark] body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:1rem;top:1rem;z-index:40;background:var(--bg);padding:.5rem}
 
-.progress{position:fixed;top:calc(var(--top) - 3px);inset-inline-start:var(--side);inset-inline-end:0;height:3px;background:var(--line);z-index:11}
+.progress{position:fixed;top:calc(var(--top) - 3px);inset-inline-start:var(--side);inset-inline-end:0;height:3px;z-index:11}
+.below .progress{background:var(--line)}
 .progress::after{content:"";position:absolute;inset:0;background:var(--rubric);transform-origin:left;transform:scaleX(var(--r,0))}
 .top{position:fixed;top:0;inset-inline-start:var(--side);inset-inline-end:0;height:var(--top);display:flex;align-items:center;justify-content:flex-end;gap:.5rem;padding:0 1rem;background:var(--bg);z-index:10;font-family:var(--ui);font-size:16px}
 .top .where{flex:1;margin-inline-end:auto;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -39,6 +46,7 @@ button:hover,select:hover{border-color:var(--accent)}
 .home:hover .star{transform:rotate(90deg) scale(1.2)}
 
 .panel{position:absolute;inset-inline-end:1rem;top:calc(var(--top) + .4rem);width:20rem;max-width:calc(100vw - 1.5rem);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem;box-shadow:0 14px 40px #0a234733}
+.panel{animation:appear .16s ease-out}
 .panel[hidden]{display:none}
 .panel fieldset{border:0;margin:0 0 1rem;padding:0}.panel fieldset:last-child{margin:0}
 .panel legend{padding:0;margin-bottom:.4rem;color:var(--muted)}
@@ -52,12 +60,14 @@ button:hover,select:hover{border-color:var(--accent)}
 .side h2{font:700 1rem var(--ui);margin:0;padding-inline-start:.6rem}
 .meter{margin:0;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .side ol{list-style:none;margin:0;padding:0}
+.side{scrollbar-width:thin;scrollbar-color:var(--rail) transparent}
+.shut{display:none}
 .side{--rail:color-mix(in srgb,var(--muted) 30%,var(--panel));--x:1.2rem;--bead:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--blood) 76%,#fff),var(--blood) 52%,color-mix(in srgb,var(--blood) 76%,#000))}
 .side a{--y:1.125rem;position:relative;display:block;padding-block:.45rem;padding-inline:2.6rem .6rem;border-radius:8px;color:var(--ink);text-decoration:none}
 .side ol ol{display:none}
 .side li.on>ol,.side li.live>ol{display:block}
 .side ol ol a{--y:.93rem;padding-block:.3rem;padding-inline-start:3.25rem;font-size:15px;color:var(--muted)}
-.side a:hover{background:var(--bg)}
+.side a:hover,.side a:active{background:var(--bg)}
 /* the line runs from each stop to the next */
 .side a::after{content:"";position:absolute;z-index:1;inset-inline-start:calc(var(--x) - 1px);top:var(--y);width:2px;height:100%;background:var(--rail)}
 .side>ol>li:last-child:not(.on,.live)>a::after,.side>ol>li:last-child>a:only-child::after,.side>ol>li:last-child>ol>li:last-child>a::after{display:none}
@@ -125,8 +135,9 @@ main{container-type:inline-size;font-size:var(--fs);margin-inline-start:var(--si
 article{line-height:1.72;overflow-wrap:break-word;text-wrap:pretty}
 article h2,article h3,article h4{position:relative;font-weight:600;text-wrap:balance}
 article h2{font-size:1.6em;line-height:1.22;letter-spacing:-.01em;margin:3.1em 0 .75em}
-article h2::before{content:"";display:block;width:64px;height:12px;margin:0 0 1.15rem;background:var(--rubric);-webkit-mask:var(--ripple) no-repeat;mask:var(--ripple) no-repeat;--ripple:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='12'%3E%3Cpath d='M2 6Q9.5 0 17 6T32 6T47 6T62 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
-[dir=rtl] article h2::before{transform:scaleX(-1)}
+/* a fine red rule, as in a printed missal; it runs the full width of the text, past the room kept for the play mark */
+article h2::before{content:"";display:block;margin:0 -2.9rem 1.5rem 0;border-top:1px solid color-mix(in srgb,var(--rubric) 38%,var(--bg))}
+[dir=rtl] article h2::before{margin:0 0 1.5rem -2.9rem}
 article h2 .part{display:block;font-size:.62em;line-height:1.4;letter-spacing:0;color:var(--rubric);font-weight:600;margin-bottom:.2em}
 article h2+h3{margin-top:1.4em}
 article h3{font-size:1.22em;line-height:1.32;margin:2.3em 0 .55em}
@@ -136,6 +147,7 @@ article p{margin:0 0 1.1em}
 article strong{font-weight:650}
 article li{margin-bottom:.45em}
 article ul,article ol{margin:0 0 1.3em;padding-inline-start:1.25em}
+article ol li{padding-inline-start:.2em}
 article li::marker{color:var(--rubric)}
 /* the sentence being read aloud */
 ::highlight(reading){background-color:#cfe0f6}
@@ -185,6 +197,7 @@ article [data-t].playing .hplay span{font-weight:700}
 @container (min-width:calc(34em + 10.8rem)){
   /* room for the marks to hang in the margin, clear of the words */
   article>[data-t]{padding-inline-end:0}
+  article>[data-t]::before,[dir=rtl] article>[data-t]::before{margin-inline:0}
   article>[data-t] .hplay{right:calc(100% + .9rem);background:none}
   [dir=rtl] article>[data-t] .hplay{right:auto;left:calc(100% + .9rem)}
   article>[data-t]:hover .hplay span,article>[data-t].playing .hplay span,.hplay:focus-visible span{display:inline}
@@ -236,7 +249,13 @@ article [data-t].playing .hplay span{font-weight:700}
   .side{width:min(20rem,86vw);bottom:0;transform:translateX(-102%);visibility:hidden;transition:transform .28s var(--calm),visibility .28s}
   [dir=rtl] .side{transform:translateX(102%)}
   body.open .side,[dir=rtl] body.open .side{transform:none;visibility:visible}
-  body.open .scrim{display:block;position:fixed;inset:0;background:#06122699;z-index:15}
+  .scrim{display:block;position:fixed;inset:0;background:#06122699;z-index:15;opacity:0;visibility:hidden;transition:opacity .28s var(--calm),visibility .28s}
+  body.open .scrim{opacity:1;visibility:visible}
+  .side-head{align-items:center;padding-inline-end:.5rem}
+  [dir=rtl] .side-head{padding-inline:1rem .5rem}
+  .side .meter{margin-inline-start:auto}
+  .shut{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;min-height:0;margin-block:-.75rem;padding:0;background:none;border-color:transparent;color:var(--muted)}
+  .shut svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
   body.open .top{z-index:14}
   body.open .player{z-index:14}
   main{margin-inline-start:0;padding-bottom:3rem}
@@ -274,4 +293,27 @@ article [data-t].playing .hplay span{font-weight:700}
   .lang a{padding:0 .4rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-@media print{:root,:root[data-theme]{--bg:#fff;--ink:#000;--rubric:#880d10;color-scheme:light}main{background:none}.lang,.side,.top,.player,.progress,#listen,.hplay{display:none}main{margin:0;padding:0}.hero{background:none;color:#000}.hero::before,.hero::after,.hero h1::before,.why::before{display:none}.hero h1{height:auto;padding:0;margin-bottom:.4em}.hero .col{padding-inline:var(--pad)}.meta,.why{color:#000}}
+/* on paper: a plain, readable handout. Headings stay with their text, and what only works on a screen is left out */
+@page{margin:2cm 2.2cm}
+@media print{
+  :root,:root[data-theme]{--bg:#fff;--ink:#000;--rubric:#880d10;--fs:11.5pt;--pad:0px;--gap:0px;color-scheme:light}
+  .skip,.lang,.side,.scrim,.top,.player,.progress,#listen,.hplay,.meta span,.hero::before,.hero::after,.hero h1::before,.why::before{display:none}
+  body,main{margin:0;padding:0;background:none}
+  main{container-type:normal}
+  .col,.hero .col{max-width:none;padding:0}
+  .hero{overflow:visible;margin-bottom:1.6em;padding-bottom:.9em;background:none;color:#000;border-bottom:.75pt solid #880d10}
+  .hero header{display:block}
+  .hero h1{display:block;height:auto;margin:0;padding:0;font-size:26pt}
+  .why{margin:.15em 0 .5em;font-size:13pt;color:#000}
+  .meta{font-size:9.5pt;color:#444}
+  .meta::after{content:"assyrian.co/whyjesus"}
+  [lang=fa] .meta::after{content:"assyrian.co/whyjesus/fa"}
+  [lang=ar] .meta::after{content:"assyrian.co/whyjesus/ar"}
+  article{line-height:1.5}
+  [dir=rtl] article{line-height:1.85}
+  article p,article li{orphans:3;widows:3}
+  article h2,article h3,article h4{break-after:avoid;break-inside:avoid}
+  article [data-t]{padding-inline-end:0}
+  article h2{margin-top:2.2em}
+  article h2::before,[dir=rtl] article h2::before{margin:0 0 .9rem}
+}

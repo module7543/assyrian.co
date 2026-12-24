@@ -35,16 +35,23 @@
 
   var aa=$('#aa'), panel=$('#panel'), menu=$('#menu');
   function showPanel(on){panel.hidden=!on; aa.setAttribute('aria-expanded',on)}
-  function showMenu(on){document.body.classList.toggle('open',on); menu.setAttribute('aria-expanded',on)}
+  /* while the contents are open on a phone, what lies behind them cannot be reached */
+  function showMenu(on,back){
+    document.body.classList.toggle('open',on); menu.setAttribute('aria-expanded',on);
+    ['main','.top','.player'].forEach(function(b){$(b).inert=on});
+    if(back) menu.focus({preventScroll:true});
+  }
   aa.onclick=function(){showPanel(panel.hidden)};
   menu.onclick=function(){
     showPanel(false); showMenu(true);
     var a=$('.side a.now')||$('.side a.on')||$('.side a'); a.focus({preventScroll:true}); reveal(a,true);
   };
   $('.scrim').onclick=function(){showMenu(false)};
+  /* someone using the keyboard goes back to the button they came from */
+  $('.shut').onclick=function(e){showMenu(false,!e.detail)};
   $('.side').addEventListener('click',function(e){if(e.target.closest('a'))showMenu(false)});
   document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==aa)showPanel(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){showPanel(false);showMenu(false)}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){showPanel(false);showMenu(false,document.body.classList.contains('open'))}});
 
   /* where am I */
   var links=$$('.side a'), heads=links.map(function(a){return document.getElementById(a.hash.slice(1))}), current=null, ticking=false;
@@ -188,8 +195,11 @@
   /* keyboard: K plays or pauses, J and L skip 10 seconds */
   document.addEventListener('keydown',function(e){
     if(e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
-    var k=e.key.toLowerCase(); if(k==='k') play.click(); else if(k==='j') skip(-10); else if(k==='l') skip(10);
+    /* by letter, or by its place on a Farsi or Arabic keyboard */
+    var k=/^[a-z]$/i.test(e.key)?e.key.toLowerCase():e.code; if(k==='k'||k==='KeyK') play.click(); else if(k==='j'||k==='KeyJ') skip(-10); else if(k==='l'||k==='KeyL') skip(10);
   });
+  [['-10','J'],['10','L']].forEach(function(x){var b=$('[data-skip="'+x[0]+'"]'); b.title=b.getAttribute('aria-label')+' ('+x[1]+')'});
+  play.onpointerenter=function(){play.title=play.textContent+' (K)'};
   /* headings and audio */
   var bar=$('.player');
   var marks=$$('article [data-t]'), playing=null, listen=$('#listen'), say=$('#say'), idle=say.textContent, idleTitle=$('#nowTitle').textContent, title=$('#nowTitle');
