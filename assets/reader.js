@@ -220,11 +220,9 @@
     document.head.appendChild(js);
 
     /* the same names in both languages; the page address tells them apart */
-    var names=['Introduction','The short answer','Part 1','Part 2','Part 3','Part 4','Part 5','Part 6','Part 7','Part 8','One thing to remember','A prayer'],
+    var names=['Introduction','The short answer','Part 1','Part 2','Part 3','Part 4','Part 5','Part 6','Part 7','Part 8','A prayer'],
         stops=[0].concat($$('article h2[data-t], #a-prayer').map(function(h){return +h.dataset.t})),
         heard=stops.map(function(){return 0}), from=null, played=false;
-    /* only the older text has the closing section */
-    if(!document.getElementById('if-you-remember-one-thing')) names.splice(names.indexOf('One thing to remember'),1);
     au.addEventListener('play',function(){if(!played){played=true; count('Pressed play')}});
     /* a part counts once 15 seconds of it have played; skipping over it does not */
     au.addEventListener('seeking',function(){from=null});

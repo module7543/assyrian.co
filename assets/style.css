@@ -191,7 +191,7 @@ article [data-t].playing .hplay span{font-weight:700}
 [lang=fa] article{line-height:2.05}
 [lang=fa] article h2,[lang=fa] article h3,[lang=fa] article h4{line-height:1.6;letter-spacing:0}
 [lang=fa] em{font-style:normal}
-[lang=fa] .player .buttons button,[lang=fa] .player .track,[lang=fa] .meter{font-variant-numeric:normal}
+[lang=fa] .player .buttons button,[lang=fa] .player .track,[lang=fa] .meter,[lang=fa] #listen span{font-variant-numeric:normal}
 [lang=fa] article ol{list-style-type:persian}
 
 @media (max-width:420px){.lang a{padding:0 .55rem}.top .where{visibility:hidden}}
