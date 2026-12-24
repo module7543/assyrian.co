@@ -97,8 +97,9 @@ main{container-type:inline-size;font-size:var(--fs);margin-inline-start:var(--si
 .hero::before{top:var(--star);bottom:.5rem;width:3px;margin-inline-start:-1.5px;background:linear-gradient(#fff 50%,#fff0);filter:drop-shadow(0 0 6px #8fbaf599)}
 .hero::after{top:calc(var(--water) - 1.5px);width:calc(var(--arm)*2);height:3px;margin-inline-start:calc(var(--arm)*-1);background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent)}
 .why::before{top:-3rem;bottom:-5rem;width:15rem;margin-inline-start:-7.5rem;background:radial-gradient(closest-side,#a9ccff4d,#a9ccff1a 50%,transparent)}
-.meta{flex:1 1 18rem;font:16px/1.5 var(--ui);color:var(--stop);margin-block:0;text-wrap:pretty}
+.meta{flex:1 1 18rem;min-width:0;font:16px/1.5 var(--ui);color:var(--stop);margin-block:0;text-wrap:pretty}
 .meta span{display:block}
+.meta a{display:block;width:fit-content;max-width:100%;margin-block:-.6rem;padding-block:.6rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fff}
 .why{flex:0 0 100%;margin:.3rem 0 .6rem;font:italic 400 1.4rem/1.4 var(--body);color:#fff;text-wrap:balance}
 [dir=rtl] .why{font-style:normal;line-height:1.75}
 .hero :focus-visible{outline-color:#fff}
@@ -136,11 +137,20 @@ article strong{font-weight:650}
 article li{margin-bottom:.45em}
 article ul,article ol{margin:0 0 1.3em;padding-inline-start:1.25em}
 article li::marker{color:var(--rubric)}
+/* the sentence being read aloud */
+::highlight(reading){background-color:#cfe0f6}
+[data-theme=dark] ::highlight(reading){background-color:#1f3b64}
+article :focus:not(button){outline:none}
 
 .player{position:fixed;left:0;right:0;bottom:0;padding:.55rem 1rem calc(.55rem + env(safe-area-inset-bottom));background:var(--pbg);color:#fff;box-shadow:0 -4px 20px #0a234726;z-index:25;font:15px var(--ui);display:grid;grid-template:"buttons label speed" auto "buttons track speed" auto/auto 1fr auto;align-items:center;column-gap:1.25rem}
 [data-theme=dark] .player{box-shadow:0 -1px 0 #ffffff14}
 .player .label{grid-area:label;display:flex;align-items:center;gap:.45rem;font-weight:700;line-height:1.35;min-width:0}
+/* a button, though it looks like a line of text: it leads back to the words being read, and is underlined when they are off the page */
+.player .label{position:relative;min-height:0;padding:0;background:none;border:0;text-align:start;cursor:pointer}
+.player .label:disabled{cursor:default}
+.player .label::after{content:"";position:absolute;inset:-.55rem 0 0}
 .player .label span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.player .label.away span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .player .label svg{flex:none;width:1.05rem;height:1.05rem;fill:none;stroke:var(--pplay);stroke-width:2}
 .player button,.player select{background:#ffffff1a;border-color:transparent;color:#fff}
 .player button:hover,.player select:hover{background:#ffffff30;border-color:transparent}

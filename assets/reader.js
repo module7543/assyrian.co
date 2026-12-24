@@ -1,8 +1,8 @@
 (function(){
   var root=document.documentElement, $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
   var W=window.WJ, fa=W.lang==='fa';
-  /* display settings are shared between languages; the place in the audio is not */
-  function key(k){return 'wj-'+(W.lang!=='en'&&(k==='at'||k==='av')?W.lang+'-':'')+k}
+  /* display settings are shared between languages; the places in the audio and in the text are not */
+  function key(k){return 'wj-'+(W.lang!=='en'&&(k==='at'||k==='av'||k==='read')?W.lang+'-':'')+k}
   function get(k){try{return localStorage.getItem(key(k))}catch(e){return null}}
   function set(k,v){try{localStorage.setItem(key(k),v)}catch(e){}}
   function num(s){return fa?String(s).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]}):String(s)}
@@ -108,15 +108,16 @@
 
   /* keep the reader's place. When the text reflows (window resized, phone turned, other text size or typeface)
      the line that was under the top bar goes back there. Only the reader's own scrolling moves the place */
-  var blocks=$$('article p,article li,article h2,article h3,article h4'), line=90, place=null, put=-1, article=$('article'), across=article.offsetWidth;
+  var blocks=$$('article p,article li,article h2,article h3,article h4'), line=90, place=null, put=-9, article=$('article'), across=article.offsetWidth, rest=0;
   function mark(){
     /* a new width means the text has just moved: keep() below puts it right first */
     if(Math.abs(scrollY-put)<2||article.offsetWidth!==across) return;
-    put=-1;
+    put=-9; clearTimeout(rest);
     var lo=0, hi=blocks.length;
     while(lo<hi){var mid=(lo+hi)>>1; if(blocks[mid].getBoundingClientRect().top<=line) lo=mid+1; else hi=mid}
     if(!lo){place=null; return}
     var b=blocks[lo-1], r=b.getBoundingClientRect();
+    rest=setTimeout(stay,3000);
     place={block:b, part:Math.min(1,(line-r.top)/r.height), past:Math.max(0,line-r.bottom)};
   }
   function keep(){
@@ -124,9 +125,37 @@
     var r=place.block.getBoundingClientRect(), off=r.top+r.height*place.part+place.past-line;
     if(Math.abs(off)>1) scrollBy({top:off,behavior:'instant'});
     put=turn=scrollY; spy();
+    if(along) glide(true);
   }
   addEventListener('scroll',mark,{passive:true});
   if(window.ResizeObserver){var reflow=new ResizeObserver(keep); reflow.observe(article); reflow.observe($('.hero'))}
+  /* remember where the reader stopped: the heading, and how many paragraphs past it. Kept on this device only.
+     It counts once they have stayed a few seconds, so passing through, or going back to the top, leaves it alone */
+  var first=$('.meta span'), about=first.textContent;
+  function stay(){
+    if(document.hidden||!place) return;
+    if(scrollY>document.documentElement.scrollHeight-innerHeight-60) set('read','');
+    else{
+      var n=blocks.indexOf(place.block), h=n; while(h>=0&&!blocks[h].id) h--;
+      if(h<0) return;
+      set('read',blocks[h].id+' '+(n-h));
+    }
+    offer();
+  }
+  /* the line about reading time becomes the way back; it stays one line, so the opening never changes height */
+  function offer(){
+    var at=(get('read')||'').split(' '), h=at[0]&&document.getElementById(at[0]), n=blocks.indexOf(h);
+    if(n<0){first.textContent=about; return}
+    var to=h, a=document.createElement('a'), name=h.cloneNode(true);
+    for(var i=1;i<=+at[1]&&blocks[n+i]&&!blocks[n+i].id;i++) to=blocks[n+i];
+    name.querySelectorAll('.hplay,.part').forEach(function(x){x.remove()});
+    a.href='#'+h.id; a.textContent=W.go+name.textContent.trim();
+    a.onclick=function(e){e.preventDefault(); to.tabIndex=-1; to.focus({preventScroll:true}); to.scrollIntoView()};
+    first.textContent=''; first.appendChild(a);
+    /* no half words: where the name of the section does not fit, leave it out */
+    if(a.scrollWidth>a.clientWidth){a.title=a.textContent; a.textContent=W.go.replace(/:\s*$/,'')}
+  }
+  offer(); if(document.fonts) document.fonts.ready.then(offer);
   /* the contents drawer belongs to the narrow page; put it away when the page widens */
   var wide=matchMedia('(min-width:961px)');
   if(wide.addEventListener) wide.addEventListener('change',function(){showMenu(false)});
@@ -175,7 +204,7 @@
     for(var i=0;i<marks.length;i++){ if(+marks[i].dataset.t<=s+0.5) h=marks[i]; else break; }
     if(h!==playing){ if(playing) playing.classList.remove('playing'); if(h) h.classList.add('playing'); playing=h; }
     title.textContent=!au.paused?W.playing+(h?h.dataset.name:W.intro):s>5?W.paused+(h?h.dataset.name:W.intro):idleTitle;
-    follow(s); bar.classList.toggle('begun',!au.paused||s>5); root.classList.toggle('sounding',!au.paused);
+    follow(s); bar.classList.toggle('begun',!au.paused||s>5); bar.querySelector('.label').disabled=au.paused&&s<=5; root.classList.toggle('sounding',!au.paused);
     say.textContent=!au.paused?W.lpause:s>5?W.resume+t(s):idle;
   }
   $('article').addEventListener('click',function(e){
@@ -190,6 +219,71 @@
   ['play','pause','timeupdate','seeked','ended'].forEach(function(n){au.addEventListener(n,function(){sync()})});
   au.addEventListener('play',function(){if(at>=0) reveal(links[at])});
   show(+seek.value); sync();
+
+  /* reading along: while the recording plays, the sentence being read is tinted, and the page keeps it in view.
+     The times come from timing.json (see tools/timing.py), made for this text and this recording; where either has changed, nothing is marked.
+     The browser paints the tint over the text, so the page itself is never altered. Where it cannot, the page is as it was before */
+  var lines=[], said=-1, along=false, gliding=0, stirred=0, begun=false, next=0, label=$('.player .label');
+  function learn(){
+    if(begun) return; begun=true;
+    if(!window.Highlight||!window.CSS||!CSS.highlights||!window.fetch) return;
+    fetch(W.timing).then(function(r){return r.json()}).then(function(d){
+      if(au.getAttribute('src').indexOf(d.audio)<0||d.blocks.length!==blocks.length) return;
+      d.blocks.forEach(function(row,n){
+        var walk=document.createTreeWalker(blocks[n],NodeFilter.SHOW_TEXT), nodes=[], size=0, x;
+        while(x=walk.nextNode()) if(!x.parentNode.closest('.hplay')){nodes.push([x,size]); size+=x.length}
+        for(var i=1;i<row.length;i+=3){
+          var r=null;
+          if(size===row[0]){
+            r=document.createRange();
+            nodes.forEach(function(k){
+              if(k[1]<=row[i+1]) r.setStart(k[0],Math.min(k[0].length,row[i+1]-k[1]));
+              if(k[1]<row[i+2]) r.setEnd(k[0],Math.min(k[0].length,row[i+2]-k[1]));
+            });
+          }
+          lines.push({t:row[i],r:r});
+        }
+      });
+      tell();
+    }).catch(function(){});
+  }
+  function tell(){
+    if(!begun||!lines.length) return;
+    var s=au.currentTime+.06, i=au.ended?-1:lines.length-1;
+    while(i>=0&&lines[i].t>s) i--;
+    clearTimeout(next);
+    if(!au.paused&&i+1<lines.length) next=setTimeout(tell,Math.max(30,(lines[i+1].t-s)/au.playbackRate*1000));
+    if(i===said) return;
+    said=i;
+    if(i>=0&&lines[i].r) CSS.highlights.set('reading',new Highlight(lines[i].r)); else CSS.highlights.delete('reading');
+    if(along) glide();
+  }
+  function where(){return said>=0&&lines[said].r?lines[said].r.getBoundingClientRect():null}
+  function floor(){return innerHeight-bar.offsetHeight}
+  function seen(){var b=where(); return !!b&&b.bottom>70&&b.top<floor()-10}
+  /* move only when the sentence is about to leave the page, and then far enough that the next few need no move */
+  function glide(now){
+    var b=where();
+    if(!b||document.hidden||(b.top>=70&&b.bottom<=floor()-30)) return;
+    if(!now&&(Date.now()-stirred<1200||!panel.hidden||document.body.classList.contains('open')||String(getSelection()))) return;
+    gliding=Date.now(); scrollBy({top:b.top-Math.max(90,floor()*.2),behavior:now||calm.matches?'instant':'smooth'});
+  }
+  /* the page follows the voice for as long as the reader stays with it. Scroll away and it lets go; come back and it takes up again */
+  function stance(){label.classList.toggle('away',begun&&!au.paused&&said>=0&&!along)}
+  addEventListener('scroll',function(){
+    if(Date.now()-gliding<1200) return;
+    stirred=Date.now(); along=begun&&seen(); stance();
+  },{passive:true});
+  ['wheel','touchmove','pointerdown','keydown'].forEach(function(n){addEventListener(n,function(){gliding=0},{passive:true})});
+  au.addEventListener('play',function(){learn(); along=seen()||scrollY<$('.hero').offsetHeight; tell(); if(along) glide(); stance()});
+  au.addEventListener('seeked',function(){tell(); along=along||begun&&seen(); stance()});
+  ['timeupdate','pause','ended'].forEach(function(n){au.addEventListener(n,function(){tell(); stance()})});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&!au.paused){tell(); if(along) glide(true)}});
+  /* the name of what is playing leads back to it */
+  label.onclick=function(){
+    stirred=0; along=true; stance();
+    if(where()) glide(); else if(playing) playing.scrollIntoView(); else article.scrollIntoView();
+  };
   /* switching language: keep the same section on screen and the same spot in the audio */
   /* sections are matched by name. If the other language does not have this one, use the nearest earlier section it does have */
   function name(m){return m.id.replace(/^part-[a-z]+-/,'')}
@@ -268,8 +362,9 @@
 
     /* a part counts as read after 15 seconds in the middle of the screen, with the page in view and someone there.
        Time spent counts reading and listening together */
+    /* the page moving itself while the recording plays is not a sign of someone reading */
     var stirred=Date.now(), last=stirred, stayed=0, waits=[1,5,15,30];
-    ['scroll','pointermove','pointerdown','touchstart','keydown'].forEach(function(n){addEventListener(n,function(){stirred=Date.now()},{passive:true})});
+    ['scroll','pointermove','pointerdown','touchstart','keydown'].forEach(function(n){addEventListener(n,function(){if(n!=='scroll'||Date.now()-gliding>1200) stirred=Date.now()},{passive:true})});
     setInterval(function(){
       var now=Date.now(), playing=!au.paused, reading=document.visibilityState==='visible'&&now-stirred<90000, gone=Math.min((now-last)/1000,playing?120:2);
       last=now;
