@@ -23,7 +23,7 @@
 
   /* display settings */
   var sizes=[16,17.5,19,21,23.5,26], size=get('size')===null?3:+get('size');
-  /* let the phone's own browser bar take the colour of the top bar */
+  /* let the phone's own browser bar take the page colour */
   var tint=document.head.appendChild(document.createElement('meta')); tint.name='theme-color';
   /* the background follows the device, and changes with it, until the reader picks light or dark */
   var dusk=matchMedia('(prefers-color-scheme: dark)');
@@ -35,7 +35,7 @@
     $$('[data-set-theme]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setTheme===theme)});
     $$('[data-set-font]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setFont===font)});
     $('#sizeOut').textContent=num(Math.round(sizes[size]/21*100))+'%';
-    tint.content=getComputedStyle(root).getPropertyValue('--ground').trim();
+    tint.content=getComputedStyle(root).getPropertyValue('--bg').trim();
     $('#smaller').disabled=size===0; $('#bigger').disabled=size===sizes.length-1;
   }
   if(dusk.addEventListener) dusk.addEventListener('change',paint);
