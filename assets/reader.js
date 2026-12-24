@@ -45,43 +45,55 @@
   $$('[data-set-font]').forEach(function(b){b.onclick=function(){set('font',b.dataset.setFont);paint()}});
 
   var aa=$('#aa'), panel=$('#panel'), menu=$('#menu');
-  function showPanel(on){panel.hidden=!on; aa.setAttribute('aria-expanded',on); if(on) showSheet(false)}
-  /* sharing. A phone opens its own share menu, with the reader's own apps and people in it. Elsewhere there is a short list.
+  function showPanel(on){panel.hidden=!on; aa.setAttribute('aria-expanded',on)}
+  /* sharing. A phone opens its own share menu, with the reader's own apps and people in it. Elsewhere a window opens with a message
+     to send, which can be changed first. Email opens in the browser for those who read it there: a mail link alone does nothing for them.
      Each way has its own ending on the address (?shared=...), which is how a visit from a shared link is known */
-  var share=$('#share'), sheet=$('#sheet'), page=$('link[rel=canonical]').href, own=!!navigator.share&&matchMedia('(pointer:coarse)').matches, passed=function(){};
-  function showSheet(on){sheet.hidden=!on; share.setAttribute('aria-expanded',on); if(on) showPanel(false)}
-  function busy(){return !panel.hidden||!sheet.hidden}
+  var sheet=$('#sheet'), note=$('#note'), page=$('link[rel=canonical]').href, own=!!navigator.share&&matchMedia('(pointer:coarse)').matches, passed=function(){};
+  function busy(){return !panel.hidden||sheet.open}
   function link(how){return page+'?shared='+how}
-  $$('.ways').forEach(function(box){
-    var S=W.share, name=document.title, about=$('meta[name=description]').content, e=encodeURIComponent;
-    function way(tag,text){var x=document.createElement(tag); x.textContent=text; box.appendChild(x); return x}
-    var c=way('button',''), done=0, ok;
-    c.type='button'; c.className='copy';
-    c.appendChild(document.createElement('span')).textContent=S.copy;
-    ok=c.appendChild(document.createElement('span')); ok.setAttribute('role','status');
-    c.onclick=function(){
-      /* where the browser will not copy, show the address so it can be copied by hand */
-      function byHand(){prompt(S.copy,link('link'))}
+  function letter(how,end){var m=note.value.trim(); return (m?m+(end||'\n')+(end||'\n'):'')+link(how)}
+  var ways={
+    text:['Shared by text message',function(e){return 'sms:?&body='+e(letter('text'))}],
+    whatsapp:['Shared by WhatsApp',function(e){return 'https://wa.me/?text='+e(letter('whatsapp'))}],
+    gmail:['Shared by email',function(e,t){return 'https://mail.google.com/mail/?view=cm&fs=1&su='+t+'&body='+e(letter('email'))}],
+    outlook:['Shared by email',function(e,t){return 'https://outlook.live.com/mail/0/deeplink/compose?subject='+t+'&body='+e(letter('email'))}],
+    yahoo:['Shared by email',function(e,t){return 'https://compose.mail.yahoo.com/?subject='+t+'&body='+e(letter('email'))}],
+    app:['Shared by email',function(e,t){return 'mailto:?subject='+t+'&body='+e(letter('email','\r\n'))}]
+  };
+  function address(){$$('[data-way]').forEach(function(a){a.href=ways[a.dataset.way][1](encodeURIComponent,encodeURIComponent(document.title))})}
+  $$('[data-way]').forEach(function(a){
+    /* Windows and Linux have nothing to send a text with */
+    if(a.dataset.way==='text'&&!/Mac|iPhone|iPad|Android/.test(navigator.userAgent)){a.remove(); return}
+    a.addEventListener('click',function(){passed(ways[a.dataset.way][0])});
+  });
+  note.addEventListener('input',address); address();
+  $$('[data-copy]').forEach(function(b){
+    var words=b.firstChild, ok=b.lastChild, done=0;
+    b.onclick=function(){
+      var all=b.dataset.copy==='all', s=all?letter('link'):link('link');
+      /* where the browser will not copy, put everything in the message box, selected, to be copied by hand */
+      function byHand(){note.value=s; note.focus(); note.select()}
       if(!navigator.clipboard){byHand(); return}
-      navigator.clipboard.writeText(link('link')).then(function(){
-        c.classList.add('done'); ok.textContent=S.copied; passed('Copied the link');
-        clearTimeout(done); done=setTimeout(function(){c.classList.remove('done'); ok.textContent=''},2500);
+      navigator.clipboard.writeText(s).then(function(){
+        b.classList.add('done'); ok.textContent=ok.dataset.done; passed(all?'Copied the message':'Copied the link');
+        clearTimeout(done); done=setTimeout(function(){b.classList.remove('done'); ok.textContent=''},2500);
       },byHand);
     };
-    /* Windows and Linux have nothing to send a text with */
-    if(/Mac|iPhone|iPad|Android/.test(navigator.userAgent)){
-      var m=way('a',S.text); m.href='sms:?&body='+e(name+' '+link('text')); m.onclick=function(){passed('Shared by text message')};
-    }
-    var l=way('a',S.email); l.href='mailto:?subject='+e(name)+'&body='+e(name+'\r\n'+about+'\r\n\r\n'+S.invite+'\r\n'+link('email')); l.onclick=function(){passed('Shared by email')};
-    var w=way('a',S.wa); w.href='https://wa.me/?text='+e(name+' '+link('whatsapp')); w.target='_blank'; w.rel='noopener'; w.onclick=function(){passed('Shared by WhatsApp')};
   });
-  root.classList.toggle('own',own);
+  function showSheet(){showPanel(false); if(sheet.showModal) sheet.showModal(); else sheet.setAttribute('open','')}
+  function shutSheet(){if(sheet.close) sheet.close(); else sheet.removeAttribute('open')}
+  $('#sheet .shut').onclick=shutSheet;
+  /* the dimmed page around the window closes it, unless the press began inside, as when selecting words */
+  var outside=false;
+  sheet.addEventListener('pointerdown',function(e){outside=e.target===sheet});
+  sheet.addEventListener('click',function(e){if(outside&&e.target===sheet) shutSheet()});
   $$('[data-share]').forEach(function(b){b.onclick=function(){
-    if(!own){showSheet(sheet.hidden); return}
-    navigator.share({title:document.title,url:link('phone')}).then(function(){passed('Shared from a phone')}).catch(function(e){
+    if(!own){showSheet(); return}
+    navigator.share({title:document.title,text:note.defaultValue,url:link('phone')}).then(function(){passed('Shared from a phone')}).catch(function(e){
       /* closing the menu is an answer too; anything else means it could not open */
       if(e&&(e.name==='AbortError'||e.name==='InvalidStateError')) return;
-      root.classList.remove('tucked'); showSheet(true);
+      showSheet();
     });
   }});
   /* while the contents are open on a phone, what lies behind them cannot be reached */
@@ -92,15 +104,15 @@
   }
   aa.onclick=function(){showPanel(panel.hidden)};
   menu.onclick=function(){
-    showPanel(false); showSheet(false); showMenu(true);
+    showPanel(false); showMenu(true);
     var a=$('.side a.now')||$('.side a.on')||$('.side a'); a.focus({preventScroll:true}); reveal(a,true);
   };
   $('.scrim').onclick=function(){showMenu(false)};
   /* someone using the keyboard goes back to the button they came from */
-  $('.shut').onclick=function(e){showMenu(false,!e.detail)};
+  $('.side .shut').onclick=function(e){showMenu(false,!e.detail)};
   $('.side').addEventListener('click',function(e){if(e.target.closest('a'))showMenu(false)});
-  document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==aa)showPanel(false); if(!sheet.hidden&&!sheet.contains(e.target)&&!e.target.closest('[data-share]'))showSheet(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(sheet.contains(document.activeElement)) (share.offsetWidth?share:$('.pass')).focus({preventScroll:true}); showPanel(false);showSheet(false);showMenu(false,document.body.classList.contains('open'))}});
+  document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==aa)showPanel(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(sheet.open) return; showPanel(false);showMenu(false,document.body.classList.contains('open'))}});
 
   /* where am I */
   var links=$$('.side a'), heads=links.map(function(a){return document.getElementById(a.hash.slice(1))}), current=null, ticking=false;

@@ -55,24 +55,33 @@ button:active{opacity:.82}
 .seg output{flex:1;display:grid;place-items:center}
 
 /* sharing: in the bar where there is room for it, in the opening where there is not, and after the last words */
-#sheet{width:13rem}
-.ways{display:flex;flex-wrap:wrap;gap:.5rem;font:16px var(--ui)}
-.panel.ways{flex-direction:column;gap:.25rem;padding:.5rem}
-.ways>*{display:grid;align-items:center;min-height:2.75rem;padding:0 1.1rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:start;text-decoration:none;transition:background-color .15s,border-color .15s}
-.ways>*:hover{border-color:var(--accent)}
-.panel.ways>*{padding:0 .75rem;background:none;border-color:transparent}
-.panel.ways>*:hover{background:var(--bg);border-color:transparent}
-.ways .copy span{grid-area:1/1}
-.ways .copy.done span:first-child{visibility:hidden}
-.ways .copy span:last-child{color:var(--accent);font-weight:700}
+#sheet{width:32rem;max-width:calc(100vw - 1.5rem);max-height:calc(100dvh - 1.5rem);padding:0;border:0;border-radius:16px;overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);font:16px/1.45 var(--ui);box-shadow:0 24px 70px #0613308c}
+#sheet::backdrop{background:#061226b3}
+#sheet[open]{animation:appear .18s ease-out}
+/* the top of the same picture that comes with the link */
+#sheet img{display:block;width:100%;height:auto;aspect-ratio:1200/400;object-fit:cover;object-position:50% 0}
+@media (max-height:600px){#sheet img{display:none}}
+#sheet .shut{position:absolute;top:.6rem;inset-inline-end:.6rem;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;background:#06133080;color:#fff}
+#sheet .shut:hover{background:#061330cc}
+#sheet .shut svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#sheet .shut:focus-visible{outline-color:#fff;outline-offset:-4px}
+.send{padding:1.25rem 1.5rem 1.5rem}
+.send label,.send h3{display:block;margin:0 0 .5rem;font:700 16px/1.4 var(--ui)}
+.send h3{margin-top:1.25rem}
+.send textarea{display:block;width:100%;height:9.6rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:inherit;font:inherit;line-height:1.5;resize:vertical}
+.send p{margin:.45rem 0 1rem;color:var(--muted);font-size:15px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.4rem,1fr));gap:.5rem}
+.ways>*{display:grid;place-items:center;min-height:2.9rem;padding:.3rem .5rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);line-height:1.25;text-align:center;text-decoration:none;transition:background-color .15s,border-color .15s}
+.ways>*:hover{border-color:var(--accent);background:var(--panel)}
+[data-copy] span{grid-area:1/1}
+[data-copy].done span:first-child{visibility:hidden}
+[data-copy] span:last-child{color:var(--accent);font-weight:700}
 .pass{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:0 1.2rem;border-radius:999px;font:17px var(--ui)}
 .pass svg{flex:none;width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .hero .pass{display:none;background:#ffffff1a;border-color:transparent;color:#fff}
 .hero .pass:hover{background:#ffffff30}
 .share{margin-top:3.5rem;padding-top:1.75rem;border-top:1px solid var(--line);font:17px/1.5 var(--ui)}
 .share p{margin:0 0 1rem}
-/* where the phone's own menu opens, one button is enough */
-:root:not(.own) .share .pass,.own .share .ways{display:none}
 
 .side{position:fixed;top:0;bottom:var(--player);inset-inline-start:0;width:var(--side);overflow-y:auto;background:linear-gradient(var(--panel) 5rem,color-mix(in srgb,var(--wash) 55%,var(--panel)));border-inline-end:1px solid var(--line);padding:1.25rem 1rem 2rem;font-family:var(--ui);font-size:16px;line-height:1.35;z-index:20}
 .side-head{position:sticky;top:-1.25rem;margin:-1.25rem -1rem 0;padding:1.25rem 1.6rem .75rem 1rem;background:var(--panel);z-index:3;display:flex;align-items:baseline;justify-content:space-between}
