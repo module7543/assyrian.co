@@ -7,6 +7,17 @@
   function set(k,v){try{localStorage.setItem(key(k),v)}catch(e){}}
   function num(s){return fa?String(s).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]}):String(s)}
 
+  /* someone who opened a shared link: remember it for this visit, and give them the plain address */
+  var via=null;
+  try{
+    var asked=new URLSearchParams(location.search); via=asked.get('shared');
+    if(via!==null){
+      asked.delete('shared'); asked=String(asked);
+      history.replaceState(history.state,'',location.pathname+(asked?'?'+asked:'')+location.hash);
+      sessionStorage.setItem('wj-shared','1');
+    }
+  }catch(e){}
+
   /* the time beside each heading sits in its own span so it can step back */
   $$('.hplay').forEach(function(b){var s=document.createElement('span'); s.textContent=b.textContent.replace(/[^0-9۰-۹:]/g,''); b.textContent=''; b.appendChild(s)});
 
@@ -34,7 +45,45 @@
   $$('[data-set-font]').forEach(function(b){b.onclick=function(){set('font',b.dataset.setFont);paint()}});
 
   var aa=$('#aa'), panel=$('#panel'), menu=$('#menu');
-  function showPanel(on){panel.hidden=!on; aa.setAttribute('aria-expanded',on)}
+  function showPanel(on){panel.hidden=!on; aa.setAttribute('aria-expanded',on); if(on) showSheet(false)}
+  /* sharing. A phone opens its own share menu, with the reader's own apps and people in it. Elsewhere there is a short list.
+     Each way has its own ending on the address (?shared=...), which is how a visit from a shared link is known */
+  var share=$('#share'), sheet=$('#sheet'), page=$('link[rel=canonical]').href, own=!!navigator.share&&matchMedia('(pointer:coarse)').matches, passed=function(){};
+  function showSheet(on){sheet.hidden=!on; share.setAttribute('aria-expanded',on); if(on) showPanel(false)}
+  function busy(){return !panel.hidden||!sheet.hidden}
+  function link(how){return page+'?shared='+how}
+  $$('.ways').forEach(function(box){
+    var S=W.share, name=document.title, about=$('meta[name=description]').content, e=encodeURIComponent;
+    function way(tag,text){var x=document.createElement(tag); x.textContent=text; box.appendChild(x); return x}
+    var c=way('button',''), done=0, ok;
+    c.type='button'; c.className='copy';
+    c.appendChild(document.createElement('span')).textContent=S.copy;
+    ok=c.appendChild(document.createElement('span')); ok.setAttribute('role','status');
+    c.onclick=function(){
+      /* where the browser will not copy, show the address so it can be copied by hand */
+      function byHand(){prompt(S.copy,link('link'))}
+      if(!navigator.clipboard){byHand(); return}
+      navigator.clipboard.writeText(link('link')).then(function(){
+        c.classList.add('done'); ok.textContent=S.copied; passed('Copied the link');
+        clearTimeout(done); done=setTimeout(function(){c.classList.remove('done'); ok.textContent=''},2500);
+      },byHand);
+    };
+    /* Windows and Linux have nothing to send a text with */
+    if(/Mac|iPhone|iPad|Android/.test(navigator.userAgent)){
+      var m=way('a',S.text); m.href='sms:?&body='+e(name+' '+link('text')); m.onclick=function(){passed('Shared by text message')};
+    }
+    var l=way('a',S.email); l.href='mailto:?subject='+e(name)+'&body='+e(name+'\r\n'+about+'\r\n\r\n'+S.invite+'\r\n'+link('email')); l.onclick=function(){passed('Shared by email')};
+    var w=way('a',S.wa); w.href='https://wa.me/?text='+e(name+' '+link('whatsapp')); w.target='_blank'; w.rel='noopener'; w.onclick=function(){passed('Shared by WhatsApp')};
+  });
+  root.classList.toggle('own',own);
+  $$('[data-share]').forEach(function(b){b.onclick=function(){
+    if(!own){showSheet(sheet.hidden); return}
+    navigator.share({title:document.title,url:link('phone')}).then(function(){passed('Shared from a phone')}).catch(function(e){
+      /* closing the menu is an answer too; anything else means it could not open */
+      if(e&&(e.name==='AbortError'||e.name==='InvalidStateError')) return;
+      root.classList.remove('tucked'); showSheet(true);
+    });
+  }});
   /* while the contents are open on a phone, what lies behind them cannot be reached */
   function showMenu(on,back){
     document.body.classList.toggle('open',on); menu.setAttribute('aria-expanded',on);
@@ -43,15 +92,15 @@
   }
   aa.onclick=function(){showPanel(panel.hidden)};
   menu.onclick=function(){
-    showPanel(false); showMenu(true);
+    showPanel(false); showSheet(false); showMenu(true);
     var a=$('.side a.now')||$('.side a.on')||$('.side a'); a.focus({preventScroll:true}); reveal(a,true);
   };
   $('.scrim').onclick=function(){showMenu(false)};
   /* someone using the keyboard goes back to the button they came from */
   $('.shut').onclick=function(e){showMenu(false,!e.detail)};
   $('.side').addEventListener('click',function(e){if(e.target.closest('a'))showMenu(false)});
-  document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==aa)showPanel(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){showPanel(false);showMenu(false,document.body.classList.contains('open'))}});
+  document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==aa)showPanel(false); if(!sheet.hidden&&!sheet.contains(e.target)&&!e.target.closest('[data-share]'))showSheet(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(sheet.contains(document.activeElement)) (share.offsetWidth?share:$('.pass')).focus({preventScroll:true}); showPanel(false);showSheet(false);showMenu(false,document.body.classList.contains('open'))}});
 
   /* where am I */
   var links=$$('.side a'), heads=links.map(function(a){return document.getElementById(a.hash.slice(1))}), current=null, ticking=false;
@@ -107,7 +156,7 @@
   var turn=scrollY;
   addEventListener('scroll',function(){
     var y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight)), down=y>turn;
-    if(y<80||!panel.hidden||document.body.classList.contains('open')){root.classList.remove('tucked'); turn=y; return}
+    if(y<80||busy()||document.body.classList.contains('open')){root.classList.remove('tucked'); turn=y; return}
     /* a jump (language switch, reload) leaves the bar as it was */
     if(down===root.classList.contains('tucked')||Math.abs(y-turn)>innerHeight){turn=y; return}
     if(Math.abs(y-turn)>(down?24:12)){root.classList.toggle('tucked',down); turn=y}
@@ -141,7 +190,7 @@
   var first=$('.meta span'), about=first.textContent;
   function stay(){
     if(document.hidden||!place) return;
-    if(scrollY>document.documentElement.scrollHeight-innerHeight-60) set('read','');
+    if(article.getBoundingClientRect().bottom<floor()+20) set('read','');
     else{
       var n=blocks.indexOf(place.block), h=n; while(h>=0&&!blocks[h].id) h--;
       if(h<0) return;
@@ -275,7 +324,7 @@
   function glide(now){
     var b=where();
     if(!b||document.hidden||(b.top>=70&&b.bottom<=floor()-30)) return;
-    if(!now&&(Date.now()-stirred<1200||!panel.hidden||document.body.classList.contains('open')||String(getSelection()))) return;
+    if(!now&&(Date.now()-stirred<1200||busy()||document.body.classList.contains('open')||String(getSelection()))) return;
     gliding=Date.now(); scrollBy({top:b.top-Math.max(90,floor()*.2),behavior:now||calm.matches?'instant':'smooth'});
   }
   /* the page follows the voice for as long as the reader stays with it. Scroll away and it lets go; come back and it takes up again */
@@ -346,6 +395,11 @@
     js.src='https://cloud.umami.is/script.js';
     js.setAttribute('data-website-id','cd8fe7ef-8577-4b01-9248-b66fe3d53e0f');
     js.setAttribute('data-exclude-hash','true');
+    /* everything done in a visit that began with a shared link carries the tag "shared", so it can be looked at by itself */
+    var guest=via!==null; try{guest=guest||!!sessionStorage.getItem('wj-shared')}catch(e){}
+    if(guest) js.setAttribute('data-tag','shared');
+    if(via!==null) count('Came from a shared link',{how:{text:'Text message',email:'Email',whatsapp:'WhatsApp',link:'Copied link',phone:'Phone share menu'}[via]||'Other',language:W.lang});
+    passed=function(name){count(name,{language:W.lang})};
     js.onload=function(){var waiting=queue; queue=null; waiting.forEach(function(w){count(w[0],w[1])})};
     js.onerror=function(){queue=null};
     document.head.appendChild(js);

@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="../../assets/icon-180.png?v=2f5e2729">
 <link rel="preload" href="../../assets/fonts/naskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/style.css?v=f1d3f0de">
+<link rel="stylesheet" href="../../assets/style.css?v=87d8fc99">
 <script>(function(d,t){try{t=localStorage.getItem('wj-theme');d.font=localStorage.getItem('wj-font')||'serif'}catch(e){}d.theme=t&&t!=='auto'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})(document.documentElement.dataset)</script>
 </head>
 <body>
@@ -36,12 +36,14 @@
 <a class="home" href="#text" aria-label="بازگشت به بالای صفحه" title="بازگشت به بالای صفحه"><svg viewBox="0 0 20 28" aria-hidden="true"><path class="cross" d="M10 8v19M3 15.5h14"/><path class="star" d="M10 0Q10.9 5.1 16 6 10.9 6.9 10 12 9.1 6.9 4 6 9.1 5.1 10 0Z"/></svg><span>بالا</span></a>
 <span class="where" id="where"></span>
 <nav class="lang" aria-label="زبان" dir="ltr"><a href="../" lang="en" data-lang="en">English</a><a href="./" lang="fa" data-lang="fa" aria-current="true">فارسی</a><a href="../ar/" lang="ar" data-lang="ar">العربية</a></nav>
+<button id="share" data-share aria-expanded="false" aria-controls="sheet">اشتراک‌گذاری</button>
 <button id="aa" aria-expanded="false" aria-controls="panel">نمایش</button>
 <div class="panel" id="panel" hidden>
 <fieldset><legend>اندازهٔ متن</legend><div class="seg" dir="ltr"><button id="smaller" aria-label="متن کوچک‌تر">A−</button><output id="sizeOut">۱۰۰%</output><button id="bigger" aria-label="متن بزرگ‌تر">A+</button></div></fieldset>
 <fieldset><legend>پس‌زمینه</legend><div class="seg"><button data-set-theme="light">روشن</button><button data-set-theme="dark">تیره</button></div></fieldset>
 <fieldset><legend>قلم</legend><div class="seg"><button data-set-font="serif">نسخ</button><button data-set-font="sans">ساده</button></div></fieldset>
 </div>
+<div class="panel ways" id="sheet" role="group" aria-label="اشتراک‌گذاری" hidden></div>
 </div>
 <div class="scrim"></div>
 <nav class="side" id="side" aria-label="فهرست"><div class="side-head"><h2>فهرست</h2><p class="meter"><span></span></p><button type="button" class="shut" aria-label="بستن فهرست"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><ol><li><a href="#the-short-answer-first" data-n="">پاسخ کوتاه</a></li><li><a href="#part-one-what-went-wrong" data-n="۱">چه چیزی خراب شد؟</a><ol><li><a href="#sin-is-more-than-breaking-a-rule">گناه چیزی بیش از قانون‌شکنی است</a></li><li><a href="#why-does-that-lead-to-death">چرا این کار به مرگ می‌انجامد؟</a></li><li><a href="#why-does-it-affect-us">این ماجرا چه ربطی به ما دارد؟</a></li><li><a href="#so-there-are-three-problems">پس سه مشکل داریم</a></li></ol></li><li><a href="#part-two-why-couldnt-god-just-forgive-us" data-n="۲">چرا خدا نمی‌توانست فقط ما را ببخشد؟</a><ol><li><a href="#the-churchs-surprising-answer-he-could-have">پاسخ شگفت‌انگیز کلیسا: می‌توانست</a></li><li><a href="#forgiveness-and-repair-are-two-different-things">بخشیدن با ترمیم کردن فرق دارد</a></li></ol></li><li><a href="#part-three-why-did-it-have-to-be-jesus" data-n="۳">چرا باید عیسی می‌بود؟</a><ol><li><a href="#he-really-was-one-of-us">او واقعاً یکی از ما بود</a></li><li><a href="#why-we-call-him-the-lamb-of-god">چرا او را «برهٔ خدا» می‌خوانیم</a></li></ol></li><li><a href="#part-four-what-was-happening-on-the-cross" data-n="۴">روی صلیب چه می‌گذشت؟</a><ol><li><a href="#first-he-gives-god-the-love-that-we-didnt-give">اول: او محبتی را به خدا می‌دهد که ما ندادیم</a></li><li><a href="#second-he-takes-our-place">دوم: او جای ما را می‌گیرد</a></li><li><a href="#third-he-breaks-the-power-that-was-holding-us">سوم: او قدرتی را که ما را در بند کرده بود در هم می‌شکند</a></li><li><a href="#fourth-he-shows-us-who-god-is">چهارم: او به ما نشان می‌دهد که خدا کیست</a></li><li><a href="#if-this-was-gods-plan-did-people-have-a-choice">اگر این نقشهٔ خدا بود، آیا کسی اختیاری هم داشت؟</a></li></ol></li><li><a href="#part-five-why-did-he-descend-into-hell" data-n="۵">چرا به دوزخ نزول کرد؟</a><ol><li><a href="#two-very-different-meanings-of-hell">دو معنای بسیار متفاوت «دوزخ»</a></li><li><a href="#who-was-waiting-there">چه کسانی آنجا منتظر بودند؟</a></li><li><a href="#why-does-this-matter">چرا این مهم است؟</a></li></ol></li><li><a href="#part-six-why-did-he-have-to-rise" data-n="۶">چرا باید برمی‌خاست؟</a><ol><li><a href="#what-the-resurrection-is-and-what-it-isnt">رستاخیز چیست و چه نیست</a></li><li><a href="#what-the-resurrection-does">رستاخیز چه می‌کند</a></li><li><a href="#he-kept-his-wounds">او زخم‌هایش را نگه داشت</a></li></ol></li><li><a href="#part-seven-what-is-grace" data-n="۷">فیض چیست؟</a><ol><li><a href="#god-moves-first">خدا اول قدم برمی‌دارد</a></li><li><a href="#we-cant-earn-it">نمی‌توانیم آن را با لیاقت خود به دست آوریم</a></li><li><a href="#we-dont-come-alone">ما تنها نمی‌آییم</a></li><li><a href="#what-grace-does">فیض چه می‌کند</a></li><li><a href="#what-about-people-who-never-become-christian">کسانی که هرگز مسیحی نمی‌شوند چه؟</a></li><li><a href="#does-it-matter-what-we-do-then">پس آیا مهم است که ما چه می‌کنیم؟</a></li><li><a href="#passing-it-on">رساندنش به دیگران</a></li></ol></li><li><a href="#part-eight-putting-it-all-together" data-n="۸">همه را کنار هم بگذاریم</a><ol><li><a href="#if-it-worked-why-is-the-world-still-like-this">اگر نتیجه داد، پس چرا دنیا هنوز این‌طور است؟</a></li><li><a href="#what-the-pictures-cant-show">آنچه تصویرها نمی‌توانند نشان بدهند</a></li></ol></li><li><a href="#a-prayer" data-n="">یک دعا</a></li></ol></nav>
@@ -49,7 +51,8 @@
 <div class="hero">
 <header class="col"><h1><span>چرا</span> <span>عیسی؟</span></h1><p class="why">چرا باید می‌مرد، به عالم مردگان نزول می‌کرد و دوباره برمی‌خاست</p>
 <button type="button" id="listen"><span class="hold" aria-hidden="true">گوش کنید (۶۱ دقیقه)</span><span id="say">گوش کنید (۶۱ دقیقه)</span></button>
-<p class="meta"><span>یا در حدود ۴۸ دقیقه بخوانیدش.</span> <span>روی هر عنوان بزنید تا از همان‌جا بشنوید.</span></p></header>
+<p class="meta"><span>یا در حدود ۴۸ دقیقه بخوانیدش.</span> <span>روی هر عنوان بزنید تا از همان‌جا بشنوید.</span></p>
+<button type="button" class="pass" data-share><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12.5V2.5M6.5 5.5L10 2l3.5 3.5M6 8.5H4.5V18h11V8.5H14"/></svg>اشتراک‌گذاری</button></header>
 </div>
 <div class="col">
 <article><p>هر یکشنبه در قداس، کاتولیک‌ها می‌ایستند و می‌گویند که عیسی به‌خاطر ما مصلوب شد، مرد و به خاک سپرده شد، و روز سوم برخاست. اعتقادنامهٔ رسولان، که دعای تسبیح مریم (روزاری) را با آن آغاز می‌کنیم، در متن انگلیسی‌اش این را هم می‌افزاید که او «به دوزخ نزول کرد».</p>
@@ -269,6 +272,7 @@
 <p><em class="voice">هرگز نمی‌توانم محبتت را جبران کنم، و تو هم هرگز از من نخواسته‌ای. پس سپاست می‌گویم. می‌خواهم باقی عمرم را به گفتن همین بگذرانم، و بعد می‌خواهم آن را رو در رو به تو بگویم.</em></p>
 <p><em class="voice">همهٔ جلال از آنِ توست، ای عیسای خداوند، با پدر و روح‌القدس، اکنون و تا ابد.</em></p>
 <p><em class="voice">آمین.</em></p></article>
+<aside class="share"><p>کسی هست که بخواهید این را برایش بفرستید؟</p><button type="button" class="pass" data-share><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12.5V2.5M6.5 5.5L10 2l3.5 3.5M6 8.5H4.5V18h11V8.5H14"/></svg>اشتراک‌گذاری</button><div class="ways"></div></aside>
 </div></main>
 <div class="player" role="region" aria-label="صدا">
 <button type="button" class="label" title="رفتن به جایی که صدا رسیده است" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg><span id="nowTitle">نسخهٔ صوتی را گوش کنید</span></button>
@@ -277,7 +281,7 @@
 <div class="track" dir="ltr"><span id="now">۰:۰۰</span><input type="range" id="seek" min="0" max="3687" value="0" step="1" aria-label="جای پخش"><span id="dur">۶۱:۲۷</span></div>
 <select id="speed" dir="ltr" aria-label="سرعت پخش"><option value="0.75">۰.۷۵×</option><option value="1" selected>۱×</option><option value="1.25">۱.۲۵×</option><option value="1.5">۱.۵×</option><option value="1.75">۱.۷۵×</option><option value="2">۲×</option></select>
 </div>
-<script>window.WJ={"play": "پخش", "pause": "مکث", "retry": "دوباره", "playing": "در حال پخش: ", "paused": "متوقف شده: ", "intro": "مقدمه", "resume": "ادامه از ", "lpause": "مکث", "of": "از", "go": "ادامهٔ مطالعه: ", "timing": "timing.json?v=6e798de8", "lang": "fa"}</script>
-<script src="../../assets/reader.js?v=f1d3f0de"></script>
+<script>window.WJ={"play": "پخش", "pause": "مکث", "retry": "دوباره", "playing": "در حال پخش: ", "paused": "متوقف شده: ", "intro": "مقدمه", "resume": "ادامه از ", "lpause": "مکث", "of": "از", "go": "ادامهٔ مطالعه: ", "share": {"copy": "کپی لینک", "copied": "کپی شد", "text": "پیامک", "email": "ایمیل", "wa": "واتساپ", "invite": "بخوانید یا بشنوید:"}, "timing": "timing.json?v=6e798de8", "lang": "fa"}</script>
+<script src="../../assets/reader.js?v=87d8fc99"></script>
 </body>
 </html>
