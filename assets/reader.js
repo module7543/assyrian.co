@@ -14,14 +14,14 @@
   var sizes=[16,17.5,19,21,23.5,26], size=get('size')===null?3:+get('size');
   /* let the phone's own browser bar take the page colour */
   var tint=document.head.appendChild(document.createElement('meta')); tint.name='theme-color';
-  /* Auto follows the device, and changes with it, until the reader picks a background */
+  /* the background follows the device, and changes with it, until the reader picks light or dark */
   var dusk=matchMedia('(prefers-color-scheme: dark)');
   /* sepia is gone; anyone who had picked it gets light, the nearest to it */
   if(get('theme')==='sepia') set('theme','light');
   function paint(){
     var pick=get('theme')||'auto', theme=pick==='auto'?(dusk.matches?'dark':'light'):pick, font=get('font')||'serif';
     root.dataset.theme=theme; root.dataset.font=font; root.style.setProperty('--size',sizes[size]+'px');
-    $$('[data-set-theme]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setTheme===pick)});
+    $$('[data-set-theme]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setTheme===theme)});
     $$('[data-set-font]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setFont===font)});
     $('#sizeOut').textContent=num(Math.round(sizes[size]/21*100))+'%';
     tint.content=getComputedStyle(root).getPropertyValue('--bg').trim();
