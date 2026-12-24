@@ -169,30 +169,38 @@
   au.addEventListener('play',function(){if(at>=0) reveal(links[at])});
   show(+seek.value); sync();
   /* switching language: keep the same section on screen and the same spot in the audio */
+  /* sections are matched by name. If the other language does not have this one, use the nearest earlier section it does have */
+  function name(m){return m.id.replace(/^part-[a-z]+-/,'')}
+  function trail(i){return marks.slice(0,i+1).map(name).reverse()}
+  function find(names){
+    var ids=marks.map(name);
+    for(var n=0;n<names.length;n++){var i=ids.indexOf(names[n]); if(i>=0) return {i:i,exact:n===0}}
+    return {i:-1,exact:!names.length};
+  }
   function span(i){return [i<0?0:+marks[i].dataset.t, i+1<marks.length?+marks[i+1].dataset.t:(au.duration||+seek.max)]}
   $$('.lang a').forEach(function(a){a.addEventListener('click',function(e){
     if(a.dataset.lang===W.lang){e.preventDefault(); return}
     var s=au.currentTime||saved||0, i=-1;
     while(i+1<marks.length&&+marks[i+1].dataset.t<=s+0.5) i++;
     var r=span(i);
-    if(s>5){try{sessionStorage.setItem('wj-switch',JSON.stringify({i:i,f:Math.max(0,Math.min(1,(s-r[0])/(r[1]-r[0])))}))}catch(x){}}
+    if(s>5){try{sessionStorage.setItem('wj-switch',JSON.stringify({at:trail(i),f:Math.max(0,Math.min(1,(s-r[0])/(r[1]-r[0])))}))}catch(x){}}
     var j=-1; while(j+1<marks.length&&marks[j+1].getBoundingClientRect().top<=80) j++;
     if(j>=0){
       var from=marks[j].getBoundingClientRect().top, to=(j+1<marks.length?marks[j+1]:$('article')).getBoundingClientRect()[j+1<marks.length?'top':'bottom'];
-      try{sessionStorage.setItem('wj-view',JSON.stringify({id:marks[j].id,g:Math.max(0,Math.min(1,(80-from)/(to-from)))}))}catch(x){}
+      try{sessionStorage.setItem('wj-view',JSON.stringify({at:trail(j),g:Math.max(0,Math.min(1,(80-from)/(to-from)))}))}catch(x){}
     }
   })});
   try{
     var sw=JSON.parse(sessionStorage.getItem('wj-switch')); sessionStorage.removeItem('wj-switch');
-    if(sw){var r=span(sw.i); seekTo(Math.floor(r[0]+sw.f*(r[1]-r[0])))}
+    if(sw){var p=find(sw.at), r=span(p.i); seekTo(r[0]+(p.exact?sw.f:0)*(r[1]-r[0]))}
   }catch(x){}
   try{
     var v=JSON.parse(sessionStorage.getItem('wj-view')); sessionStorage.removeItem('wj-view');
     /* wait for the fonts so the measurements are final */
     if(v&&document.fonts) document.fonts.ready.then(function(){
-      var j=marks.map(function(m){return m.id}).indexOf(v.id); if(j<0) return;
+      var p=find(v.at), j=p.i; if(j<0) return;
       var from=marks[j].getBoundingClientRect().top, to=j+1<marks.length?marks[j+1].getBoundingClientRect().top:$('article').getBoundingClientRect().bottom;
-      scrollTo({top:scrollY+from+v.g*(to-from)-80,behavior:'instant'});
+      scrollTo({top:scrollY+from+(p.exact?v.g:0)*(to-from)-80,behavior:'instant'});
     });
   }catch(x){}
 
@@ -218,6 +226,8 @@
     var names=['Introduction','The short answer','Part 1','Part 2','Part 3','Part 4','Part 5','Part 6','Part 7','Part 8','One thing to remember','A prayer'],
         stops=[0].concat($$('article h2[data-t], #a-prayer').map(function(h){return +h.dataset.t})),
         heard=stops.map(function(){return 0}), from=null, played=false;
+    /* only the older text has the closing section */
+    if(!document.getElementById('if-you-remember-one-thing')) names.splice(names.indexOf('One thing to remember'),1);
     au.addEventListener('play',function(){if(!played){played=true; count('Pressed play')}});
     /* a part counts once 15 seconds of it have played; skipping over it does not */
     au.addEventListener('seeking',function(){from=null});

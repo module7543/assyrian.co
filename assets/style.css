@@ -123,12 +123,14 @@ article h4{font-size:1.04em;line-height:1.4;margin:2em 0 .45em}
 article>h3:first-child{margin-top:0}
 article p{margin:0 0 1.1em}
 article li{margin-bottom:.45em}
-article ul{margin:0 0 1.3em;padding-inline-start:1.25em}
+article ul,article ol{margin:0 0 1.3em;padding-inline-start:1.25em}
 article>p:first-child{font-size:1.14em;line-height:1.6}
-article ul li::marker{color:var(--rubric)}
-article ol{list-style:none;padding:0;margin:1.4em 0;counter-reset:n}
-article ol li{counter-increment:n;position:relative;margin-bottom:.6em;padding-block:.85em;padding-inline:3.5em 1.1em;background:var(--panel);border-radius:12px}
-article ol li::before{content:counter(n);position:absolute;inset-inline-start:.85em;top:1em;width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:var(--cta);color:#fff;font:700 .85em/1 var(--ui)}
+article li::marker{color:var(--rubric)}
+/* every section of the English text is set the same way: headings, paragraphs and plain lists.
+   The boxes from here to .prayer are only for the Farsi page, until its text is updated to match */
+[lang=fa] article ol{list-style:none;padding:0;margin:1.4em 0;counter-reset:n}
+[lang=fa] article ol li{counter-increment:n;position:relative;margin-bottom:.6em;padding-block:.85em;padding-inline:3.5em 1.1em;background:var(--panel);border-radius:12px}
+[lang=fa] article ol li::before{content:counter(n);position:absolute;inset-inline-start:.85em;top:1em;width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:var(--cta);color:#fff;font:700 .85em/1 var(--ui)}
 article p.key{margin:1.7em 0;padding-inline:1.15em 0;border-inline-start:3px solid var(--rubric)}
 article p.key strong{color:var(--rubric);font-size:1.08em;font-weight:600}
 .takeaway{margin:4.5em 0 0;padding:2.4em 2.2em 1.3em;border-radius:18px;background:linear-gradient(170deg,var(--deep1),var(--deep2));color:#fff}
