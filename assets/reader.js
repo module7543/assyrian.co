@@ -2,7 +2,7 @@
   var root=document.documentElement, $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
   var W=window.WJ, fa=W.lang==='fa';
   /* display settings are shared between languages; the place in the audio is not */
-  function key(k){return 'wj-'+(fa&&(k==='at'||k==='av')?'fa-':'')+k}
+  function key(k){return 'wj-'+(W.lang!=='en'&&(k==='at'||k==='av')?W.lang+'-':'')+k}
   function get(k){try{return localStorage.getItem(key(k))}catch(e){return null}}
   function set(k,v){try{localStorage.setItem(key(k),v)}catch(e){}}
   function num(s){return fa?String(s).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]}):String(s)}
@@ -221,7 +221,7 @@
     js.onerror=function(){queue=null};
     document.head.appendChild(js);
 
-    /* the same names in both languages; the page address tells them apart */
+    /* the same names in every language; the page address tells them apart */
     var names=['Introduction','The short answer','Part 1','Part 2','Part 3','Part 4','Part 5','Part 6','Part 7','Part 8','A prayer'],
         parts=$$('article h2[data-t], #a-prayer'), stops=[0].concat(parts.map(function(h){return +h.dataset.t})),
         heard=stops.map(function(){return 0}), read=stops.map(function(){return 0}), from=null, played=false;
@@ -259,7 +259,7 @@
     /* what people use */
     $('article').addEventListener('click',function(e){var h=e.target.closest('[data-t]'); if(h&&!String(getSelection())) count('Listened from a heading',{section:name(h).replace(/-/g,' ')})});
     $$('.side a').forEach(function(a){a.addEventListener('click',function(){var h=document.getElementById(a.hash.slice(1)); if(h) count('Jumped from Contents',{section:name(h).replace(/-/g,' ')})})});
-    $$('.lang a').forEach(function(a){a.addEventListener('click',function(){if(a.dataset.lang!==W.lang) count('Switched to '+(a.dataset.lang==='fa'?'Farsi':'English'))})});
+    $$('.lang a').forEach(function(a){a.addEventListener('click',function(){if(a.dataset.lang!==W.lang) count('Switched to '+({en:'English',fa:'Farsi',ar:'Arabic'}[a.dataset.lang]||a.dataset.lang))})});
     $$('[data-set-theme]').forEach(function(b){b.addEventListener('click',function(){first('Chose '+b.dataset.setTheme+' background')})});
     $$('[data-set-font]').forEach(function(b){b.addEventListener('click',function(){first('Chose '+(b.dataset.setFont==='sans'?'easy read':'serif')+' typeface')})});
     $('#bigger').addEventListener('click',function(){first('Made the text bigger')});

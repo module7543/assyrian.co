@@ -90,7 +90,7 @@ main{margin-inline-start:var(--side);padding:var(--top) 0 5rem;
 .meta{flex:1 1 18rem;font:16px/1.5 var(--ui);color:var(--stop);margin-block:0;text-wrap:pretty}
 .meta span{display:block}
 .why{flex:0 0 100%;margin:.3rem 0 .6rem;font:italic 400 1.4rem/1.4 var(--body);color:#fff;text-wrap:balance}
-[lang=fa] .why{font-style:normal;line-height:1.75}
+[dir=rtl] .why{font-style:normal;line-height:1.75}
 .hero :focus-visible{outline-color:#fff}
 @media (min-width:1260px){
   :root{--x:-4.6rem;--in:0px;--arm:3.6rem}
@@ -179,24 +179,32 @@ article [data-t].playing .hplay span{font-weight:700}
 .lang{display:flex;flex:none;gap:2px;padding:3px;border-radius:10px;background:var(--panel);font-family:var(--ui),VazirFa}
 .lang a{display:grid;place-items:center;min-height:2.1rem;padding:0 .7rem;border-radius:7px;color:var(--muted);text-decoration:none}
 .lang a:hover{color:var(--ink)}
-.lang a[lang=fa]{font-family:VazirFa,system-ui,sans-serif}
+.lang a:not([lang=en]){font-family:VazirFa,system-ui,sans-serif}
 .lang a[aria-current]{background:var(--bg);color:var(--ink);font-weight:700;box-shadow:0 1px 3px #0a23472b}
 
-/* Farsi: its own faces, taller lines, no tracking or faux italics */
-:root[lang=fa]{--body:NaskhFa,Literata,serif;--ui:VazirFa,Atkinson,system-ui,sans-serif}
-:root[lang=fa][data-font=sans]{--body:VazirFa,Atkinson,system-ui,sans-serif}
-[lang=fa] .progress::after{transform-origin:right}
-:root[lang=fa]{--k:1.08}
-[lang=fa] .hero h1{letter-spacing:0;line-height:1.5}
-[lang=fa] article{line-height:2.05}
-[lang=fa] article h2,[lang=fa] article h3,[lang=fa] article h4{line-height:1.6;letter-spacing:0}
+/* Farsi and Arabic: their own faces, taller lines, no tracking or faux italics */
+:root[dir=rtl]{--body:NaskhFa,Literata,serif;--ui:VazirFa,Atkinson,system-ui,sans-serif}
+:root[dir=rtl][data-font=sans]{--body:VazirFa,Atkinson,system-ui,sans-serif}
+[dir=rtl] .progress::after{transform-origin:right}
+:root[dir=rtl]{--k:1.08}
+[dir=rtl] .hero h1{letter-spacing:0;line-height:1.5}
+[dir=rtl] article{line-height:2.05}
+[dir=rtl] article h2,[dir=rtl] article h3,[dir=rtl] article h4{line-height:1.6;letter-spacing:0}
 /* emphasis is a little heavier instead of slanted; prayers keep the ordinary weight */
-[lang=fa] em{font-style:normal;font-weight:600}
-[lang=fa] em.voice{font-weight:inherit}
+[dir=rtl] em{font-style:normal;font-weight:600}
+[dir=rtl] em.voice{font-weight:inherit}
 [lang=fa] .player .buttons button,[lang=fa] .player .track,[lang=fa] .meter,[lang=fa] #listen span{font-variant-numeric:normal}
 [lang=fa] article ol{list-style-type:persian}
 
-@media (max-width:420px){.lang a{padding:0 .55rem}.top .where{visibility:hidden}}
+/* on phones the two buttons become marks, a list and Aa, so that every language stays one tap away; their names are still read aloud */
+@media (max-width:460px){
+  .lang a{padding:0 .55rem}
+  .top .where{visibility:hidden}
+  .top #menu,.top #aa{flex:none;display:flex;align-items:center;justify-content:center;width:2.6rem;padding:0;font-size:0}
+  #menu::before{content:"";width:1.3rem;height:1.3rem;background:currentColor;--list:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 4.500h11M7 10h11M7 15.500h11M2.500 4.500h.01M2.500 10h.01M2.500 15.500h.01' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");-webkit-mask:var(--list) center/contain no-repeat;mask:var(--list) center/contain no-repeat}
+  [dir=rtl] #menu::before{transform:scaleX(-1)}
+  #aa::before{content:"Aa";content:"Aa"/"";font:600 1.2rem/1 Literata,Georgia,serif}
+}
 @media (max-width:960px){
   :root{--top:3rem}
   .top{inset-inline-start:0;gap:.35rem;padding:0 .5rem;transition:transform .28s var(--calm),visibility .28s}
@@ -219,7 +227,7 @@ article [data-t].playing .hplay span{font-weight:700}
 }
 @media (max-width:600px){
   :root{--x:1.5rem;--in:3.05rem;--arm:2.45rem;--gap:2.4rem;--k:.95}
-  :root[lang=fa]{--k:1.02}
+  :root[dir=rtl]{--k:1.02}
   .hero{--star:2.9rem;--water:5.9rem;padding-bottom:1.1rem}
   .hero h1{font-size:min(3rem,12.6vw)}
   .hero h1::before{top:calc(var(--star) - 1.05rem);width:2.1rem;height:2.1rem;margin-inline-start:-1.05rem}
