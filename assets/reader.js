@@ -160,8 +160,8 @@
     var h=e.target.closest('[data-t]'); if(!h||String(getSelection())) return;
     seekTo(+h.dataset.t); start();
   });
-  /* contents and the three days move the audio only if it is already playing */
-  $$('.side a, .dive a').forEach(function(a){a.addEventListener('click',function(){
+  /* the contents move the audio only if it is already playing */
+  $$('.side a').forEach(function(a){a.addEventListener('click',function(){
     var h=document.getElementById(a.hash.slice(1)); if(!au.paused&&h) seekTo(+h.dataset.t);
   })});
   listen.onclick=function(){play.click()};

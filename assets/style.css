@@ -79,34 +79,25 @@ main{margin-inline-start:var(--side);padding:var(--top) 0 4rem}
 .hero .col{padding-inline-start:calc(var(--pad) + var(--in))}
 .hero header{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.25rem}
 .hero h1{box-sizing:border-box;flex:0 0 100%;display:flex;gap:.24em;align-items:center;height:var(--water);margin-block:0;padding-top:.05em;font-size:3.9rem;line-height:1.1;font-weight:600;letter-spacing:-.015em}
-.hero h1::before,.hero::before,.hero::after,.dive::before{content:"";position:absolute;z-index:-1;inset-inline-start:var(--light)}
+.hero h1::before,.hero::before,.hero::after,.why::before{content:"";position:absolute;z-index:-1;inset-inline-start:var(--light)}
 .hero h1::before{top:calc(var(--star) - 1.45rem);width:2.9rem;height:2.9rem;margin-inline-start:-1.45rem;filter:drop-shadow(0 0 9px #ffffffb3);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C51.500 38 62 48.500 100 50C62 51.500 51.500 62 50 100C48.500 62 38 51.500 0 50C38 48.500 48.500 38 50 0Z' fill='white'/%3E%3C/svg%3E") center/contain no-repeat}
 .hero::before{top:var(--star);bottom:0;width:3px;margin-inline-start:-1.5px;background:#fff;box-shadow:0 0 12px #8fbaf580}
 .hero::after{top:calc(var(--water) - 1.5px);width:calc(var(--arm)*2);height:3px;margin-inline-start:calc(var(--arm)*-1);background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent)}
-.dive::before{top:-3rem;bottom:-5rem;width:15rem;margin-inline-start:-7.5rem;background:radial-gradient(closest-side,#a9ccff4d,#a9ccff1a 50%,transparent)}
-.dive svg{display:none}
+.why::before{top:-3rem;bottom:-5rem;width:15rem;margin-inline-start:-7.5rem;background:radial-gradient(closest-side,#a9ccff4d,#a9ccff1a 50%,transparent)}
 .meta{flex:1 1 17rem;font:15px/1.5 var(--ui);color:var(--stop);margin-block:0;text-wrap:pretty}
-.dive{padding-top:.85rem;font-family:var(--ui)}
-.dive .stops{font-size:15px;line-height:1.35}
-.dive .stops a{position:relative;display:flex;width:fit-content;min-height:1.95rem;align-items:center;text-decoration:none;color:var(--stop)}
-.dive .stops a:hover{color:#fff;text-decoration:underline}
-.dive .stops strong{min-width:7.6rem;color:#fff}
-.dive .stops a::before{content:"";position:absolute;inset-inline-start:calc(var(--x) - var(--in) - 4px);top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px #a9ccff}
+.why{flex:0 0 100%;margin:.35rem 0 0;font:italic 400 1.3rem/1.4 var(--body);color:#fff;text-wrap:balance}
+[lang=fa] .why{font-style:normal;line-height:1.75}
 .hero :focus-visible{outline-color:#fff}
 article>p:first-child{position:relative;padding-inline-start:var(--in)}
 article>p:first-child::before{content:"";position:absolute;top:calc(var(--gap)*-1);bottom:.4em;inset-inline-start:calc(var(--x) - 1.5px);width:3px;background:var(--rubric);clip-path:polygon(0 0,100% 0,100% 30%,50% 100%,0 30%)}
 @media (min-width:1200px){
   :root{--x:-4.6rem;--in:0px;--arm:3.6rem}
-  .dive .stops strong{min-width:8.4rem}
 }
 @media (prefers-reduced-motion:no-preference){
   .hero h1::before{animation:appear 1.6s ease-out both}
   .hero::before{animation:descend 3.4s .6s cubic-bezier(.5,.1,.75,.8) both}
   .hero::after{animation:reach 2.4s 1.7s var(--calm) both}
-  .dive::before{animation:appear 3s 2.2s ease-out both}
-  .dive .stops a::before{animation:appear .7s 2.9s ease-out both}
-  .dive .stops a:nth-child(2)::before{animation-delay:3.2s}
-  .dive .stops a:nth-child(3)::before{animation-delay:3.5s}
+  .why::before{animation:appear 3s 2.2s ease-out both}
   article>p:first-child::before{animation:emerge 2.6s 4s cubic-bezier(.2,.5,.3,1) both}
 }
 @keyframes appear{from{opacity:0}}
@@ -265,8 +256,7 @@ article [data-t].playing .hplay span{font-weight:700}
 @media (max-width:370px){
   :root{--x:1.3rem;--in:2.7rem;--arm:2.3rem}
   #listen{padding:0 1.1rem;font-size:16px;white-space:nowrap}
-  .dive .stops{font-size:14px}
-  .dive .stops strong{min-width:6.4rem}
+  .why{font-size:1.15rem}
   .player{column-gap:.25rem;padding-left:.45rem;padding-right:.45rem}
   .player .buttons{gap:.2rem}
   .player .buttons button{min-width:2.35rem;font-size:14px}
@@ -274,4 +264,4 @@ article [data-t].playing .hplay span{font-weight:700}
   .player select{font-size:14px;padding:0 1.2rem 0 .45rem;background-position:right .35rem center}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-@media print{.lang,.side,.top,.player,.progress,.dive,#listen,.hplay{display:none}main{margin:0;padding:0}.hero,.takeaway{background:none;color:#000}.hero::before,.hero::after,.hero h1::before,article>p:first-child::before{display:none}.hero h1{height:auto;padding:0;margin-bottom:.4em}.hero .col{padding-inline-start:var(--pad)}article>p:first-child{padding-inline-start:0}.meta{color:#000}}
+@media print{.lang,.side,.top,.player,.progress,#listen,.hplay{display:none}main{margin:0;padding:0}.hero,.takeaway{background:none;color:#000}.hero::before,.hero::after,.hero h1::before,.why::before,article>p:first-child::before{display:none}.hero h1{height:auto;padding:0;margin-bottom:.4em}.hero .col{padding-inline-start:var(--pad)}article>p:first-child{padding-inline-start:0}.meta,.why{color:#000}}
