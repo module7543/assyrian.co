@@ -16,6 +16,8 @@
   var tint=document.head.appendChild(document.createElement('meta')); tint.name='theme-color';
   /* Auto follows the device, and changes with it, until the reader picks a background */
   var dusk=matchMedia('(prefers-color-scheme: dark)');
+  /* sepia is gone; anyone who had picked it gets light, the nearest to it */
+  if(get('theme')==='sepia') set('theme','light');
   function paint(){
     var pick=get('theme')||'auto', theme=pick==='auto'?(dusk.matches?'dark':'light'):pick, font=get('font')||'serif';
     root.dataset.theme=theme; root.dataset.font=font; root.style.setProperty('--size',sizes[size]+'px');

@@ -6,10 +6,9 @@
 @font-face{font-family:Atkinson;src:url(fonts/atkinson-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:Atkinson;src:url(fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
 
-/* light is warm paper with cool water; sepia keeps the same water, like ink on an old page */
+/* light is warm paper with cool water */
 :root{--bg:#fbfaf7;--panel:#eef1f4;--ink:#1b2333;--muted:#55607a;--line:#d8dee6;--accent:#1d4a80;--rubric:#880d10;--blood:#880d10;--cta:#8c0f12;color-scheme:light;
   --pbg:#143763;--pplay:#b5d6ff;--night:#061330;--dusk:#22497a;--sea:#1b4373;--deep1:#2a5f9f;--deep2:#0a2347;--stop:#cfdff4;--wash:#e0eaf7;--dawn:#f2b45c;--size:21px;--k:1;--fs:calc(var(--size)*var(--k));--body:Literata,Georgia,serif;--ui:Atkinson,system-ui,sans-serif;--side:21.5rem;--player:4.5rem;--top:3.5rem;--calm:cubic-bezier(.3,.1,.2,1)}
-:root[data-theme=sepia]{--bg:#f3e8ce;--panel:#e9dcbc;--ink:#35291a;--muted:#5f5039;--line:#d6c69e;--accent:#1f4468;--rubric:#7c0c0a;--blood:#7c0c0a;--cta:#800e0b;--pbg:#1a3854;--pplay:#c9dcea;--night:#0c1c2e;--dusk:#35597a;--sea:#2a4d6b;--deep1:#345f83;--deep2:#122a43;--stop:#d5e1ea;--wash:#e3d2a6;--dawn:#e08a2c}
 :root[data-theme=dark]{--bg:#0d1420;--panel:#141d2e;--ink:#d6dde9;--muted:#98a5bd;--line:#263248;--accent:#9cc1f5;--rubric:#e8413a;--blood:#a01317;--cta:#9c1215;--pbg:#14294a;--night:#040914;--dusk:#193660;--sea:#163259;--deep1:#1d4274;--deep2:#081730;--wash:#152c50;--dawn:#c9762f;color-scheme:dark}
 :root[data-font=sans]{--body:Atkinson,system-ui,sans-serif}
 
