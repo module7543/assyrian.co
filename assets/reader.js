@@ -203,26 +203,29 @@
 
   if(window.ResizeObserver) new ResizeObserver(function(){root.style.setProperty('--player',bar.offsetHeight+'px')}).observe(bar);
 
-  /* visitor counts (Umami, no cookies): visits, plays, and which parts were really listened to; live site only */
+  /* visitor counts (Umami, no cookies): visits, which parts were really read or listened to, how long people stay, and what they use; live site only */
   var counting=true; /* set to false to pause */
   (function(){
     if(!counting||['assyrian.co','www.assyrian.co'].indexOf(location.hostname)<0) return;
     var queue=[], js=document.createElement('script');
-    function count(name){
-      if(queue) queue.push(name);
-      else if(window.umami) try{Promise.resolve(window.umami.track(name)).catch(function(){})}catch(e){}
+    function count(name,about){
+      if(queue) queue.push([name,about]);
+      else if(window.umami) try{Promise.resolve(window.umami.track(name,about)).catch(function(){})}catch(e){}
     }
+    var told={};
+    function first(name){if(!told[name]){told[name]=1; count(name)}}
     js.src='https://cloud.umami.is/script.js';
     js.setAttribute('data-website-id','cd8fe7ef-8577-4b01-9248-b66fe3d53e0f');
     js.setAttribute('data-exclude-hash','true');
-    js.onload=function(){var waiting=queue; queue=null; waiting.forEach(count)};
+    js.onload=function(){var waiting=queue; queue=null; waiting.forEach(function(w){count(w[0],w[1])})};
     js.onerror=function(){queue=null};
     document.head.appendChild(js);
 
     /* the same names in both languages; the page address tells them apart */
     var names=['Introduction','The short answer','Part 1','Part 2','Part 3','Part 4','Part 5','Part 6','Part 7','Part 8','A prayer'],
-        stops=[0].concat($$('article h2[data-t], #a-prayer').map(function(h){return +h.dataset.t})),
-        heard=stops.map(function(){return 0}), from=null, played=false;
+        parts=$$('article h2[data-t], #a-prayer'), stops=[0].concat(parts.map(function(h){return +h.dataset.t})),
+        heard=stops.map(function(){return 0}), read=stops.map(function(){return 0}), from=null, played=false;
+    function label(i){return ('0'+(i+1)).slice(-2)+' '+(names[i]||'Section')}
     au.addEventListener('play',function(){if(!played){played=true; count('Pressed play')}});
     /* a part counts once 15 seconds of it have played; skipping over it does not */
     au.addEventListener('seeking',function(){from=null});
@@ -233,10 +236,35 @@
       stops.forEach(function(s,i){
         var end=i+1<stops.length?stops[i+1]:Infinity, before=heard[i];
         heard[i]+=Math.max(0,Math.min(to,end)-Math.max(start,s));
-        if(before<15&&heard[i]>=15) count('Listened '+('0'+(i+1)).slice(-2)+' '+(names[i]||'Section'));
+        if(before<15&&heard[i]>=15) count('Listened '+label(i));
       });
     });
     au.addEventListener('ended',function(){if(heard[heard.length-1]>=15) count('Listened to the end')});
+
+    /* a part counts as read after 15 seconds in the middle of the screen, with the page in view and someone there.
+       Time spent counts reading and listening together */
+    var stirred=Date.now(), last=stirred, stayed=0, waits=[1,5,15,30];
+    ['scroll','pointermove','pointerdown','touchstart','keydown'].forEach(function(n){addEventListener(n,function(){stirred=Date.now()},{passive:true})});
+    setInterval(function(){
+      var now=Date.now(), playing=!au.paused, reading=document.visibilityState==='visible'&&now-stirred<90000, gone=Math.min((now-last)/1000,playing?120:2);
+      last=now;
+      if(reading||playing) stayed+=gone;
+      while(waits.length&&stayed>=waits[0]*60) count('Stayed '+('0'+waits[0]).slice(-2)+(waits.shift()===1?' minute':' minutes'));
+      if(!reading) return;
+      var i=0; while(i<parts.length&&parts[i].getBoundingClientRect().top<innerHeight/2) i++;
+      var before=read[i]; read[i]+=Math.min(gone,2);
+      if(before<15&&read[i]>=15) count('Read '+label(i));
+    },1000);
+
+    /* what people use */
+    $('article').addEventListener('click',function(e){var h=e.target.closest('[data-t]'); if(h&&!String(getSelection())) count('Listened from a heading',{section:name(h).replace(/-/g,' ')})});
+    $$('.side a').forEach(function(a){a.addEventListener('click',function(){var h=document.getElementById(a.hash.slice(1)); if(h) count('Jumped from Contents',{section:name(h).replace(/-/g,' ')})})});
+    $$('.lang a').forEach(function(a){a.addEventListener('click',function(){if(a.dataset.lang!==W.lang) count('Switched to '+(a.dataset.lang==='fa'?'Farsi':'English'))})});
+    $$('[data-set-theme]').forEach(function(b){b.addEventListener('click',function(){first('Chose '+b.dataset.setTheme+' background')})});
+    $$('[data-set-font]').forEach(function(b){b.addEventListener('click',function(){first('Chose '+(b.dataset.setFont==='sans'?'easy read':'serif')+' typeface')})});
+    $('#bigger').addEventListener('click',function(){first('Made the text bigger')});
+    $('#smaller').addEventListener('click',function(){first('Made the text smaller')});
+    speed.addEventListener('change',function(){first('Speed '+speed.value+'x')});
   })();
 
   /* lock screen and headphone controls */
