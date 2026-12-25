@@ -294,7 +294,7 @@
   /* reading along: while the recording plays, the sentence being read is tinted, and the page keeps it in view.
      The times come from timing.json (see tools/timing.py), made for this text and this recording; where either has changed, nothing is marked.
      The browser paints the tint over the text, so the page itself is never altered. Where it cannot, the page is as it was before */
-  var lines=[], said=-1, along=false, gliding=0, stirred=0, begun=false, next=0, label=$('.player .label');
+  var lines=[], lit=null, whole=document.createRange(), said=-1, along=false, gliding=0, stirred=0, begun=false, next=0, label=$('.player .label');
   function learn(){
     if(begun) return; begun=true;
     if(!window.Highlight||!window.CSS||!CSS.highlights||!window.fetch) return;
@@ -312,9 +312,10 @@
               if(k[1]<row[i+2]) r.setEnd(k[0],Math.min(k[0].length,row[i+2]-k[1]));
             });
           }
-          lines.push({t:row[i],r:r});
+          lines.push({t:row[i],r:r,b:blocks[n]});
         }
       });
+      CSS.highlights.set('reading',lit=new Highlight());
       tell();
     }).catch(function(){});
   }
@@ -325,8 +326,11 @@
     clearTimeout(next);
     if(!au.paused&&i+1<lines.length) next=setTimeout(tell,Math.max(30,(lines[i+1].t-s)/au.playbackRate*1000));
     if(i===said) return;
+    /* iPhones do not redraw a sentence whose highlight is replaced or deleted, so it would stay tinted. One highlight serves for the
+       whole reading, and the paragraphs left and entered pass through it, which has them drawn afresh. None of that is ever seen */
+    [said,i].forEach(function(n){if(n>=0){whole.selectNode(lines[n].b); lit.add(whole); lit.clear()}});
     said=i;
-    if(i>=0&&lines[i].r) CSS.highlights.set('reading',new Highlight(lines[i].r)); else CSS.highlights.delete('reading');
+    if(i>=0&&lines[i].r) lit.add(lines[i].r);
     if(along) glide();
   }
   function where(){return said>=0&&lines[said].r?lines[said].r.getBoundingClientRect():null}
