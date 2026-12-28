@@ -195,6 +195,38 @@ var look=(function(e,dusk){
   document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==aa) open(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){open(false); aa.focus()}});
 })();
+/* visitor counts, as in the articles (see reader.js): Umami, no cookies, the live site only. The same site there, so all pages are seen together */
+(function(){
+  var counting=true; /* set to false to pause */
+  if(!counting||['assyrian.co','www.assyrian.co'].indexOf(location.hostname)<0) return;
+  var queue=[], told={}, js=document.createElement('script');
+  function count(name,about){
+    if(queue) queue.push([name,about]);
+    else if(window.umami) try{Promise.resolve(window.umami.track(name,about)).catch(function(){})}catch(e){}
+  }
+  function first(name){if(!told[name]){told[name]=1; count(name)}}
+  function on(what,done){document.querySelectorAll(what).forEach(function(b){b.addEventListener('click',function(){done(b)})})}
+  js.src='https://cloud.umami.is/script.js';
+  js.setAttribute('data-website-id','cd8fe7ef-8577-4b01-9248-b66fe3d53e0f');
+  js.setAttribute('data-exclude-hash','true');
+  /* a visit that began with a shared link keeps its tag here */
+  try{if(sessionStorage.getItem('wj-shared')) js.setAttribute('data-tag','shared')}catch(e){}
+  js.onload=function(){var waiting=queue; queue=null; waiting.forEach(function(w){count(w[0],w[1])})};
+  js.onerror=function(){queue=null};
+  document.head.appendChild(js);
+
+  /* which article was opened, and by what. Read from the page itself, so a new article needs nothing here */
+  function title(b){return b.closest('article').querySelector('h2 a').textContent.trim()}
+  on('article a[href]',function(a){
+    var part=a.closest('.inside');
+    count('Opened from the home page',{article:title(a),by:part?'Part: '+a.textContent.trim():a.closest('.also')?({fa:'Farsi',ar:'Arabic'}[a.lang]||a.lang):a.closest('.open')?'Button':a.closest('h2')?'Title':'Line under the title'});
+  });
+  on('.inside summary',function(b){if(!b.parentNode.open) first('Looked inside '+title(b))});
+  on('[data-set-theme]',function(b){first('Chose '+b.dataset.setTheme+' background')});
+  on('[data-set-font]',function(b){first('Chose '+(b.dataset.setFont==='sans'?'easy read':'serif')+' typeface')});
+  on('#bigger',function(){first('Made the text bigger')});
+  on('#smaller',function(){first('Made the text smaller')});
+})();
 </script>
 </body>
 </html>
