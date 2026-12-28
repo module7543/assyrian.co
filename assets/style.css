@@ -85,6 +85,9 @@ button:active{opacity:.82}
 .hero .pass:hover{background:#ffffff30}
 .share{margin-top:3.5rem;padding-top:1.75rem;border-top:1px solid var(--line);font:17px/1.5 var(--ui)}
 .share p{margin:0 0 1rem}
+.share .pass{vertical-align:middle;margin-block-end:.6rem;margin-inline-end:.35rem}
+a.pass{border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;transition:border-color .15s}
+a.pass:hover{border-color:var(--accent)}
 
 .side{position:fixed;top:0;bottom:var(--player);inset-inline-start:0;width:var(--side);overflow-y:auto;background:linear-gradient(var(--panel) 5rem,color-mix(in srgb,var(--wash) 55%,var(--panel)));border-inline-end:1px solid var(--line);padding:1.25rem 1rem 2rem;font-family:var(--ui);font-size:16px;line-height:1.35;z-index:20}
 .side-head{position:sticky;top:-1.25rem;margin:-1.25rem -1rem 0;padding:1.25rem 1.6rem .75rem 1rem;background:var(--panel);z-index:3;display:flex;align-items:baseline;justify-content:space-between}
@@ -120,6 +123,13 @@ button:active{opacity:.82}
 #side a.now{background:var(--bg);box-shadow:0 1px 4px #0002;color:var(--rubric);font-weight:700}
 #side a.now::before{background:var(--bead);color:#fff;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--blood)}
 #side a.now::after{background:linear-gradient(var(--blood) var(--p,0%),var(--rail) var(--p,0%))}
+
+/* the way to the other articles, under the contents: not one of the stops, so it stands off the line, with the mark of the site */
+.side .all{display:flex;align-items:center;gap:.75rem;margin-top:.9rem;padding:.6rem;padding-inline-start:calc(var(--x) - .625rem)}
+.side .all::before,.side .all::after{display:none}
+.all svg{flex:none;width:1.25rem;height:1.75rem}
+.all .cross{fill:none;stroke:var(--rubric);stroke-width:2;stroke-linecap:round}
+.all .star{fill:var(--accent)}
 
 main{container-type:inline-size;font-size:var(--fs);margin-inline-start:var(--side);padding:var(--top) 0 5rem;background:linear-gradient(var(--wash),transparent) 0 0/100% 34rem no-repeat}
 .col{max-width:var(--colw);margin:0 auto;padding:0 var(--pad);font-size:var(--fs)}
