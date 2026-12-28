@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- a draft of the home page: kept out of search engines until it moves to the front of the site -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#061330">
+<title>assyrian.co</title>
+<meta name="description" content="The Christian faith in plain language, to read or listen to">
+<link rel="icon" href="../favicon.ico?v=c599abc3" sizes="32x32">
+<link rel="icon" href="../assets/icon.svg?v=c22cf095" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png?v=2f5e2729">
+<link rel="preload" href="../assets/fonts/garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/literata-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=cde288e1">
+<style>
+/* the look comes from the reading pages: each <article> here is one entry, and its h2 brings the line, the light, the cross and the wavy mark.
+   What follows only lays the entries out */
+:root{--side:0px;--top:0px;--colw:calc(62rem + var(--pad)*2)}
+body{padding:0}
+main{min-height:100vh;min-height:100svh;padding:0 0 calc(3.5rem + env(safe-area-inset-bottom));background:none}
+.hero{padding-top:env(safe-area-inset-top);padding-bottom:2.2rem;margin:0}
+.hero .why{margin-bottom:0}
+main>.col{container-type:normal}
+article{position:relative;line-height:1.5}
+article+article{margin-top:8.4rem}
+/* the first entry begins at the edge of the opening, whose cross stands over it already */
+article:first-child{margin-top:2.9rem}
+article:first-child h2::after{top:-2.9rem;height:18rem;background:linear-gradient(var(--fall),transparent)}
+article h2{position:static;margin:0 0 .3em;font-size:2.1em;--side-room:max(1rem,(100cqw - 62rem)/2 - .2rem)}
+article h2 .part{font-size:.5em}
+article h2 a{color:inherit;text-decoration:none}
+article h2 a:hover{text-decoration:underline;text-decoration-thickness:1px}
+article .line{margin:0 0 1.15em;font-style:italic;font-size:1.08em;line-height:1.45;text-wrap:balance}
+.open{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.25rem;font:16px/1.5 var(--ui);color:var(--muted)}
+.open a{display:inline-grid;place-items:center;min-height:3.1rem;padding:0 1.7rem;border-radius:999px;background:var(--cta);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 1px 2px #0003}
+.open a:hover{background:color-mix(in srgb,var(--cta) 88%,#000)}
+.open span span{display:block}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1.3rem 0 0;font:16px/1.4 var(--ui);color:var(--muted)}
+.also a{display:grid;place-items:center;min-height:2.75rem;padding:0 1.1rem;border:1px solid var(--line1);border-radius:999px;background:var(--bg);color:var(--ink);font-family:VazirFa,system-ui,sans-serif;text-decoration:none}
+.also a:hover{border-color:var(--accent)}
+.soon h2{color:color-mix(in srgb,var(--head) 72%,var(--bg))}
+[data-theme=dark] .soon h2{color:#d3e0f6}
+
+/* the parts of an article, as in its own contents: folded away on a phone, open beside the title where there is room */
+.inside{margin-top:1.1rem;font:16px/1.35 var(--ui)}
+.inside summary{display:flex;align-items:center;gap:.55rem;width:fit-content;min-height:2.75rem;color:var(--accent);cursor:pointer;list-style:none}
+.inside summary::-webkit-details-marker{display:none}
+.inside summary::after{content:"";width:.5rem;height:.5rem;border:solid currentColor;border-width:0 1.8px 1.8px 0;rotate:45deg;translate:0 -.12rem;transition:rotate .2s,translate .2s}
+.inside[open] summary::after{rotate:225deg;translate:0 .12rem}
+.inside ol{list-style:none;margin:.2rem 0 0;padding:0;counter-reset:n}
+.inside li{position:relative;margin:0;padding:0;counter-increment:n}
+.inside li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:calc(.7rem - 1px);top:1.35rem;width:2px;height:100%;background:color-mix(in srgb,var(--muted) 30%,var(--bg))}
+.inside li a{position:relative;z-index:1;display:block;padding:.65rem 0 .65rem 2.2rem;color:var(--ink);text-decoration:none}
+.inside li a:hover{text-decoration:underline;text-underline-offset:.2em}
+.inside li a::before{content:counter(n);position:absolute;inset-inline-start:0;top:.65rem;box-sizing:border-box;display:grid;place-items:center;width:1.4rem;height:1.4rem;border:1.5px solid var(--blood);border-radius:50%;background:var(--bg);font:700 12px/1 var(--ui);color:color-mix(in srgb,var(--rubric) 70%,var(--ink))}
+[data-theme=dark] .inside li a::before{border-color:var(--rubric);color:#fff}
+
+@media (min-width:860px){
+  .hero{padding-bottom:3rem}
+  article{display:grid;grid-template-columns:minmax(0,1fr) 21rem;grid-template-rows:auto auto 1fr;column-gap:4rem}
+  article>*{grid-column:1}
+  .inside{grid-column:2;grid-row:1/4;margin:2.1rem 0 0}
+  .inside summary{min-height:0;margin-bottom:.5rem;color:var(--ink);font-weight:700;pointer-events:none}
+  .inside summary::after{display:none}
+  .inside li a{padding-block:.5rem}
+  .inside li a::before{top:.5rem}
+}
+@media (max-width:600px){
+  article:first-child{margin-top:2.3rem}
+  article:first-child h2::after{top:-2.3rem}
+  article h2{font-size:2em}
+}
+</style>
+<script>(function(d,t){try{t=localStorage.getItem('wj-theme');d.font=localStorage.getItem('wj-font')||'serif'}catch(e){}d.theme=t&&t!=='auto'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})(document.documentElement.dataset)</script>
+</head>
+<body>
+<main>
+<div class="hero">
+<header class="col"><h1>assyrian.co</h1><p class="why">The Christian faith in plain language, to read or listen to</p></header>
+</div>
+<div class="col">
+
+<article>
+<h2><a href="/whyjesus/">Why Jesus?</a></h2>
+<div>
+<p class="line">Why He had to die, descend to the dead, and rise again</p>
+<div class="open"><a href="/whyjesus/" aria-label="Read or listen to Why Jesus?">Read or listen</a><span><span>41 minutes to read</span><span>49 minutes to listen</span></span></div>
+<p class="also">Also in <a href="/whyjesus/fa/" lang="fa" title="چرا عیسی؟">فارسی</a> <a href="/whyjesus/ar/" lang="ar" title="ليش يسوع؟">العربية</a></p>
+</div>
+<details class="inside"><summary>In this article</summary>
+<ol>
+<li><a href="/whyjesus/#part-one-what-went-wrong">What went wrong?</a></li>
+<li><a href="/whyjesus/#part-two-why-couldnt-god-just-forgive-us">Why couldn’t God just forgive us?</a></li>
+<li><a href="/whyjesus/#part-three-why-did-it-have-to-be-jesus">Why did it have to be Jesus?</a></li>
+<li><a href="/whyjesus/#part-four-what-was-happening-on-the-cross">What was happening on the Cross?</a></li>
+<li><a href="/whyjesus/#part-five-why-did-he-descend-into-hell">Why did He descend into hell?</a></li>
+<li><a href="/whyjesus/#part-six-why-did-he-have-to-rise">Why did He have to rise?</a></li>
+<li><a href="/whyjesus/#part-seven-what-is-grace">What is grace?</a></li>
+<li><a href="/whyjesus/#part-eight-putting-it-all-together">Putting it all together</a></li>
+</ol></details>
+</article>
+
+<article class="soon">
+<h2><span class="part">Coming soon</span> What is Faith?</h2>
+</article>
+
+</div>
+</main>
+<script>
+/* the parts stand open where they have a column of their own */
+(function(){
+  var wide=matchMedia('(min-width:860px)'), all=document.querySelectorAll('.inside');
+  function lay(){all.forEach(function(d){d.open=wide.matches; d.firstElementChild.tabIndex=wide.matches?-1:0})}
+  lay(); if(wide.addEventListener) wide.addEventListener('change',lay);
+})();
+</script>
+</body>
+</html>
