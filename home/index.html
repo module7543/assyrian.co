@@ -19,7 +19,8 @@
    What follows only lays the entries out */
 :root{--side:0px;--top:0px;--colw:calc(62rem + var(--pad)*2)}
 body{padding:0}
-main{min-height:100vh;min-height:100svh;padding:0 0 calc(3.5rem + env(safe-area-inset-bottom));background:none}
+main{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:0;background:none}
+main>*{flex:none;width:100%}
 .hero{padding-top:env(safe-area-inset-top);padding-bottom:2.2rem;margin:0}
 .hero .why{margin-bottom:0}
 main>.col{container-type:normal}
@@ -30,10 +31,20 @@ article:first-child{margin-top:2.9rem}
 article:first-child h2::after{top:-2.9rem;height:18rem;background:linear-gradient(var(--fall),transparent)}
 article h2{position:static;margin:0 0 .3em;font-size:2.1em;--side-room:max(1rem,(100cqw - 62rem)/2 - .2rem)}
 article h2 .part{font-size:.5em}
+/* the date is there for those who look for it; red is kept for what is new */
+article h2 time.part{color:var(--muted);font-weight:500}
+[data-theme=dark] article h2 time.part{color:#c6d5ef}
 article h2 a{color:inherit;text-decoration:none}
 article h2 a:hover{text-decoration:underline;text-decoration-thickness:1px}
+/* the page ends as it opened, in the deep blue, with the mark of the site */
+.end{position:relative;z-index:1;display:grid;place-items:center;margin-top:auto;padding:1.5rem 0 calc(1.5rem + env(safe-area-inset-bottom));background:linear-gradient(var(--sea),var(--deep2))}
+.end svg{display:block;width:1.35rem;height:1.9rem}
+.end .cross{fill:none;stroke:#ffffffb3;stroke-width:1.4;stroke-linecap:round}
+.end .star{fill:#fff}
+article:last-child{padding-bottom:5rem}
 article .line{margin:0 0 1.15em;font-style:italic;font-size:1.08em;line-height:1.45;text-wrap:balance}
-.open{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.25rem;font:16px/1.5 var(--ui);color:var(--muted)}
+article .line a{color:inherit;text-decoration:none}
+.open{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.1rem;font:16px/1.5 var(--ui);color:var(--muted)}
 .open a{display:inline-grid;place-items:center;min-height:3.1rem;padding:0 1.7rem;border-radius:999px;background:var(--cta);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 1px 2px #0003}
 .open a:hover{background:color-mix(in srgb,var(--cta) 88%,#000)}
 .open span span{display:block}
@@ -73,7 +84,18 @@ article .line{margin:0 0 1.15em;font-style:italic;font-size:1.08em;line-height:1
   article h2{font-size:2em}
 }
 </style>
-<script>(function(d,t){try{t=localStorage.getItem('wj-theme');d.font=localStorage.getItem('wj-font')||'serif'}catch(e){}d.theme=t&&t!=='auto'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})(document.documentElement.dataset)</script>
+<script>
+/* the text size, background and typeface a reader picked in an article hold here too. The sizes are those of reader.js */
+(function(e,dusk){
+  function paint(){
+    var t=null, f=null, n=null;
+    try{t=localStorage.getItem('wj-theme'); f=localStorage.getItem('wj-font'); n=localStorage.getItem('wj-size')}catch(x){}
+    e.dataset.theme=(t&&t!=='auto'?t==='dark':dusk.matches)?'dark':'light'; e.dataset.font=f||'serif';
+    e.style.setProperty('--size',([16,17.5,19,21,23.5,26][n===null?3:+n]||21)+'px');
+  }
+  paint(); if(dusk.addEventListener) dusk.addEventListener('change',paint); addEventListener('pageshow',paint);
+})(document.documentElement,matchMedia('(prefers-color-scheme: dark)'));
+</script>
 </head>
 <body>
 <main>
@@ -83,10 +105,10 @@ article .line{margin:0 0 1.15em;font-style:italic;font-size:1.08em;line-height:1
 <div class="col">
 
 <article>
-<h2><a href="/whyjesus/">Why Jesus?</a></h2>
+<h2><time class="part" datetime="2026-12-23">Published December 2026</time> <a href="/whyjesus/">Why Jesus?</a></h2>
 <div>
-<p class="line">Why He had to die, descend to the dead, and rise again</p>
-<div class="open"><a href="/whyjesus/" aria-label="Read or listen to Why Jesus?">Read or listen</a><span><span>41 minutes to read</span><span>49 minutes to listen</span></span></div>
+<p class="line"><a href="/whyjesus/" tabindex="-1">Why He had to die, descend to the dead, and rise again</a></p>
+<div class="open"><a href="/whyjesus/" aria-label="Read or listen to Why Jesus?">Read or listen</a><span><span>41 min to read</span><span>49 min to listen</span></span></div>
 <p class="also">Also in <a href="/whyjesus/fa/" lang="fa" title="چرا عیسی؟">فارسی</a> <a href="/whyjesus/ar/" lang="ar" title="ليش يسوع؟">العربية</a></p>
 </div>
 <details class="inside"><summary>In this article</summary>
@@ -107,6 +129,7 @@ article .line{margin:0 0 1.15em;font-style:italic;font-size:1.08em;line-height:1
 </article>
 
 </div>
+<footer class="end"><svg viewBox="0 0 20 28" role="img" aria-label="assyrian.co"><path class="cross" d="M10 8v19M3 15.5h14"/><path class="star" d="M10 0Q10.9 5.1 16 6 10.9 6.9 10 12 9.1 6.9 4 6 9.1 5.1 10 0Z"/></svg></footer>
 </main>
 <script>
 /* the parts stand open where they have a column of their own */
