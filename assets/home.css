@@ -1,4 +1,4 @@
-/* the home page, in every language. The look comes from the reading pages (style.css, which goes first): each <article> here is one entry,
+/* the home page, in every language; Write to us (contact.css) uses its bar at the top and its end as well. The look comes from the reading pages (style.css, which goes first): each <article> here is one entry,
    and its h2 brings the line, the light, the cross and the wavy mark. What follows only lays the entries out */
 :root{--side:0px;--top:0px;--colw:calc(62rem + var(--pad)*2)}
 /* small words grow with the reader's text size, and never go below where they start */
@@ -81,6 +81,9 @@ article:last-child{padding-bottom:5rem}
 
 /* the page ends as it opened, in the deep blue, with the mark of the site */
 .end{position:relative;z-index:1;display:grid;place-items:center;margin-top:auto;padding:1.5rem 0 calc(1.5rem + env(safe-area-inset-bottom));background:linear-gradient(var(--sea),var(--deep2))}
+.end .write{margin:0 0 1.1rem;padding:.6rem 1rem;color:#fff;font:max(16px,calc(var(--fs)*.78))/1.4 var(--ui);text-decoration-thickness:1px;text-decoration-color:#ffffff80}
+.end .write:hover{text-decoration-color:#fff}
+.end :focus-visible{outline-color:#fff}
 .end svg{display:block;width:1.35rem;height:1.9rem}
 .end .cross{fill:none;stroke:#ffffffb3;stroke-width:1.4;stroke-linecap:round}
 .end .star{fill:#fff}

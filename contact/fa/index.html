@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- a draft: kept out of search engines until it goes live -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#061330">
+<title>برای ما بنویسید</title>
+<meta name="description" content="اشتباهی که دیده‌اید، پیشنهادی که دارید، یا فقط یک سلام">
+<link rel="canonical" href="https://assyrian.co/contact/fa/">
+<link rel="alternate" hreflang="en" href="https://assyrian.co/contact/">
+<link rel="alternate" hreflang="fa" href="https://assyrian.co/contact/fa/">
+<link rel="alternate" hreflang="ar" href="https://assyrian.co/contact/ar/">
+<link rel="alternate" hreflang="x-default" href="https://assyrian.co/contact/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="برای ما بنویسید">
+<meta property="og:description" content="اشتباهی که دیده‌اید، پیشنهادی که دارید، یا فقط یک سلام">
+<meta property="og:site_name" content="assyrian.co">
+<meta property="og:url" content="https://assyrian.co/contact/fa/">
+<meta property="og:image" content="https://assyrian.co/assets/preview-home-fa.jpg?v=cdfc2833">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="assyrian.co">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=c599abc3" sizes="32x32">
+<link rel="icon" href="/assets/icon.svg?v=c22cf095" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png?v=2f5e2729">
+<link rel="preload" href="/assets/fonts/garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/naskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=e1464fc3">
+<link rel="stylesheet" href="/assets/home.css?v=dca549f7">
+<link rel="stylesheet" href="/assets/contact.css?v=9c98b597">
+<script src="/assets/home.js?v=dca549f7"></script>
+<script src="/assets/contact.js?v=9c98b597"></script>
+</head>
+<body>
+<div class="show">
+<a class="home" href="/" aria-label="خانه"><svg viewBox="0 0 20 28" aria-hidden="true"><path class="cross" d="M10 8v19M3 15.5h14"/><path class="star" d="M10 0Q10.9 5.1 16 6 10.9 6.9 10 12 9.1 6.9 4 6 9.1 5.1 10 0Z"/></svg>خانه</a>
+<nav class="lang" aria-label="زبان" dir="ltr"><a href="/contact/" lang="en">English</a><a href="/contact/fa/" lang="fa" aria-current="true">فارسی</a><a href="/contact/ar/" lang="ar">العربية</a></nav>
+<button type="button" id="aa" aria-expanded="false" aria-controls="panel">نمایش</button>
+<div class="panel" id="panel" hidden>
+<fieldset><legend>اندازهٔ متن</legend><div class="seg" dir="ltr"><button type="button" id="smaller" aria-label="متن کوچک‌تر">A−</button><output id="sizeOut">۱۰۰%</output><button type="button" id="bigger" aria-label="متن بزرگ‌تر">A+</button></div></fieldset>
+<fieldset><legend>پس‌زمینه</legend><div class="seg"><button type="button" data-set-theme="light">روشن</button><button type="button" data-set-theme="dark">تیره</button></div></fieldset>
+<fieldset><legend>قلم</legend><div class="seg"><button type="button" data-set-font="serif">نسخ</button><button type="button" data-set-font="sans">ساده</button></div></fieldset>
+</div>
+</div>
+<main>
+<div class="hero">
+<header class="col"><h1>برای ما بنویسید</h1><p class="why">اشتباهی که دیده‌اید، پیشنهادی که دارید، یا فقط یک سلام</p></header>
+</div>
+<div class="paper">
+<form class="letter col" action="https://formspree.io/f/FORM_ID" method="POST">
+<p class="about" data-articles="{&quot;whyjesus&quot;: {&quot;title&quot;: &quot;«چرا عیسی؟»&quot;, &quot;path&quot;: &quot;/whyjesus/fa/&quot;, &quot;back&quot;: &quot;بازگشت به «چرا عیسی؟»&quot;}}" hidden><span>دربارهٔ <b></b></span><button type="button" aria-label="حذف"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></p>
+<fieldset><legend>چه می‌خواهید بفرستید؟</legend><div class="picks">
+<label class="pick"><input type="radio" name="topic" value="A correction" data-hint="اشتباه کجاست؟ می‌توانید جمله را همین‌جا بچسبانید."><span>اصلاح اشتباه</span></label>
+<label class="pick"><input type="radio" name="topic" value="A suggestion"><span>پیشنهاد</span></label>
+<label class="pick"><input type="radio" name="topic" value="A translation" data-hint="کدام زبان، یا کدام جمله؟"><span>ترجمه</span></label>
+<label class="pick"><input type="radio" name="topic" value="Something else"><span>چیز دیگر</span></label>
+</div></fieldset>
+<label class="ask" for="message">پیام شما</label>
+<textarea id="message" name="message" required maxlength="10000" aria-describedby="messageWrong"></textarea>
+<p class="wrong" id="messageWrong" hidden>لطفاً اول پیامتان را بنویسید.</p>
+<label class="ask" for="email">ایمیل شما <small>فقط اگر پاسخ می‌خواهید</small></label>
+<input type="email" id="email" name="email" dir="ltr" autocomplete="email" maxlength="254" aria-describedby="emailWrong">
+<p class="wrong" id="emailWrong" hidden>این ایمیل درست به نظر نمی‌رسد.</p>
+<div class="trap" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="subject" value="A message from assyrian.co">
+<input type="hidden" name="article" value="">
+<input type="hidden" name="language" value="Farsi">
+<input type="hidden" name="_language" value="fa">
+<div role="alert"><p class="wrong" id="failed" hidden>فرستاده نشد. نوشتهٔ شما همین‌جا مانده است. لطفاً دوباره امتحان کنید.</p></div>
+<button type="submit" class="go" data-sending="در حال ارسال…" data-again="تلاش دوباره">ارسال</button>
+</form>
+<section class="sent col" tabindex="-1" aria-labelledby="thanks" hidden>
+<h2 id="thanks">سپاسگزاریم</h2>
+<p>پیام شما فرستاده شد.</p>
+<p id="reply" hidden>اگر پاسخی لازم باشد، به <bdi dir="ltr"></bdi> می‌نویسیم.</p>
+<p class="on"><a class="pass" id="back" href="/" hidden></a><a class="pass home" href="/"><svg viewBox="0 0 20 28" aria-hidden="true"><path class="cross" d="M10 8v19M3 15.5h14"/><path class="star" d="M10 0Q10.9 5.1 16 6 10.9 6.9 10 12 9.1 6.9 4 6 9.1 5.1 10 0Z"/></svg>خانه</a></p>
+</section>
+</div>
+<footer class="end"><svg viewBox="0 0 20 28" role="img" aria-label="assyrian.co"><path class="cross" d="M10 8v19M3 15.5h14"/><path class="star" d="M10 0Q10.9 5.1 16 6 10.9 6.9 10 12 9.1 6.9 4 6 9.1 5.1 10 0Z"/></svg></footer>
+</main>
+</body>
+</html>
