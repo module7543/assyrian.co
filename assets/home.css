@@ -7,7 +7,7 @@ body{padding:0}
 main{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:0;background:none}
 main>*{flex:none;width:100%}
 
-/* the language and Display, as at the head of the articles and in the same corner. On a wide page they stand inside the opening;
+/* Write to us, the language and Display, as at the head of the articles and in the same corner. On a wide page they stand inside the opening;
    on a narrow one they have a line of their own above it, in the colour the opening begins with */
 .show{position:absolute;z-index:10;top:calc(.75rem + env(safe-area-inset-top));inset-inline-end:max(1rem,env(safe-area-inset-right));display:flex;align-items:center;gap:.5rem;font:16px var(--ui)}
 .show .lang{border-radius:999px;background:#ffffff1a}
@@ -16,9 +16,13 @@ main>*{flex:none;width:100%}
 .show .lang a[aria-current]{background:#ffffff30;color:#fff;box-shadow:none}
 #aa{min-height:2.75rem;padding:0 1.1rem;border:0;border-radius:999px;background:#ffffff1a;color:#fff}
 #aa:hover,#aa[aria-expanded=true]{background:#ffffff30}
-.show .lang :focus-visible,#aa:focus-visible{outline-color:#fff}
+/* on phones the mark stands alone, since the three languages take the room; its name is still read aloud */
+.mail{display:flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:0 1.1rem;border-radius:999px;background:#ffffff1a;color:#fff;text-decoration:none;white-space:nowrap}
+.mail:hover{background:#ffffff30}
+.mail svg{flex:none;width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.show .lang :focus-visible,#aa:focus-visible,.mail:focus-visible{outline-color:#fff}
 .show .panel{top:calc(100% + .4rem);inset-inline-end:0}
-@media (max-width:859px){
+@media (max-width:1023px){
   .show{position:relative;top:auto;inset-inline-end:auto;justify-content:flex-end;padding:calc(.5rem + env(safe-area-inset-top)) .75rem .1rem;background:var(--night)}
   .show .panel{inset-inline-end:.75rem}
   main{min-height:calc(100svh - 3.35rem)}
@@ -27,7 +31,7 @@ main>*{flex:none;width:100%}
 }
 @media (max-width:560px){
   .show .lang a{padding:0 .7rem}
-  #aa{display:flex;align-items:center;justify-content:center;width:2.75rem;padding:0;font-size:0}
+  #aa,.mail{display:flex;align-items:center;justify-content:center;gap:0;width:2.75rem;padding:0;font-size:0}
 }
 @media (max-width:365px){.show .lang a{padding:0 .5rem}}
 .hero{padding-bottom:2.2rem;margin:0}
