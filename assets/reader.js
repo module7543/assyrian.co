@@ -486,6 +486,7 @@
     $('article').addEventListener('click',function(e){var h=e.target.closest('[data-t]'); if(h&&!String(getSelection())) count('Listened from a heading',{section:name(h).replace(/-/g,' ')})});
     $$('.side ol a').forEach(function(a){a.addEventListener('click',function(){var h=document.getElementById(a.hash.slice(1)); if(h) count('Jumped from Contents',{section:name(h).replace(/-/g,' ')})})});
     $$('.home').forEach(function(a){a.addEventListener('click',function(){count('Went to the home page',{from:a.closest('.hero')?'Opening':a.closest('.side')?'Contents':'End'})})});
+    $$('.write a').forEach(function(a){a.addEventListener('click',function(){count('Went to Write to us')})});
     $$('.lang a').forEach(function(a){a.addEventListener('click',function(){if(a.dataset.lang!==W.lang) count('Switched to '+({en:'English',fa:'Farsi',ar:'Arabic'}[a.dataset.lang]||a.dataset.lang))})});
     $$('[data-set-theme]').forEach(function(b){b.addEventListener('click',function(){first('Chose '+b.dataset.setTheme+' background')})});
     $$('[data-set-font]').forEach(function(b){b.addEventListener('click',function(){first('Chose '+(b.dataset.setFont==='sans'?'easy read':'serif')+' typeface')})});

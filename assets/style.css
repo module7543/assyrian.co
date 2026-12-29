@@ -206,7 +206,8 @@ article blockquote{margin:0;padding-inline-start:1.25em}
 /* the sentence being read aloud */
 ::highlight(reading){background-color:#cfe0f6}
 [data-theme=dark] ::highlight(reading){background-color:#3a63a0}
-article :focus:not(button){outline:none}
+/* the paragraph a reader is taken back to (see offer() in reader.js) is given the focus, but no ring. Links and buttons keep theirs */
+article [tabindex="-1"]:focus{outline:none}
 
 .player{position:fixed;left:0;right:0;bottom:0;padding:.55rem 1rem calc(.55rem + env(safe-area-inset-bottom));background:var(--pbg);color:#fff;box-shadow:0 -4px 20px #0a234726;z-index:25;font:15px var(--ui);display:grid;grid-template:"buttons label speed" auto "buttons track speed" auto/auto 1fr auto;align-items:center;column-gap:1.25rem}
 [data-theme=dark] .player{box-shadow:0 -1px 0 #ffffff14}
@@ -331,7 +332,9 @@ article h2 .hplay{background:#ffffffc0}
 @media (max-width:760px){
   #share{display:none}
   .hero .pass{display:inline-flex}
-  .hero .pass+.home{margin-inline-start:-.6rem}
+  /* Share and Home stand closer together than the rest. Where Home falls to a line of its own, it begins in line with what is above it */
+  .hero header{column-gap:.65rem}
+  #listen{margin-inline-end:.6rem}
   .player{grid-template:"label label" auto "track track" auto "buttons speed" auto/1fr auto;padding:.3rem .6rem calc(.45rem + env(safe-area-inset-bottom));column-gap:.35rem}
   .player:not(.begun) .label{display:none}
   .player .label{font-size:14px;padding-top:.15rem}

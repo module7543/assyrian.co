@@ -7,7 +7,7 @@
 <title>Page not found</title>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=e1464fc3">
+<link rel="stylesheet" href="/assets/style.css?v=134af0f5">
 <style>
 :root{--side:0px;--top:0px;--start:max(var(--room),clamp(3.9rem,2.3rem + 8vw,6.2rem))}
 body{padding:0}
@@ -36,5 +36,19 @@ main{min-height:100vh;min-height:100svh;padding:0;background:var(--deep2)}
 </ul></header>
 </div>
 </main>
+<script>
+/* visitor counts, as on every other page (see home.js): Umami, no cookies, the live site only. The visit is counted at the address that was not found */
+(function(){
+  var counting=true; /* set to false to pause */
+  if(!counting||['assyrian.co','www.assyrian.co'].indexOf(location.hostname)<0) return;
+  var js=document.createElement('script');
+  js.src='https://cloud.umami.is/script.js';
+  js.setAttribute('data-website-id','cd8fe7ef-8577-4b01-9248-b66fe3d53e0f');
+  js.setAttribute('data-exclude-hash','true');
+  /* a visit that began with a shared link keeps its tag here */
+  try{if(sessionStorage.getItem('wj-shared')) js.setAttribute('data-tag','shared')}catch(e){}
+  document.head.appendChild(js);
+})();
+</script>
 </body>
 </html>
