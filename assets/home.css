@@ -58,6 +58,8 @@ article .line a{color:inherit;text-decoration:none}
 .open a{display:inline-grid;place-items:center;min-height:3.1rem;padding:0 1.7rem;border-radius:999px;background:var(--cta);color:#fff;font-weight:700;font-size:max(17px,calc(var(--fs)*.81));text-decoration:none;box-shadow:0 1px 2px #0003}
 .open a:hover{background:color-mix(in srgb,var(--cta) 88%,#000)}
 .open span span{display:block}
+/* where an article has no line under its title */
+.date+.open{margin-top:1.4rem}
 .soon h2{color:color-mix(in srgb,var(--head) 72%,var(--bg))}
 [data-theme=dark] .soon h2{color:#d3e0f6}
 article:last-child{padding-bottom:5rem}
