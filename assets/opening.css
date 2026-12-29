@@ -4,8 +4,8 @@
    With the Easy read typeface, and on paper, the page keeps the plain name as style.css sets it */
 .mark{display:none}
 @media screen{
-  /* --markw is how wide the name is drawn, --over the room above its star, --line where the water begins: .2158 is where the line lies in the drawing, as a part of its width */
-  :root:not([data-font=sans]) .hero{--start:max(var(--room),1.25rem);--markw:min(100vw - 2.5rem,39rem);--over:.2rem;--line:calc(var(--markw)*.2158 + var(--over));
+  /* --full is the room there is, --markw how wide the name is drawn in it, --over the room above its star, --line where the water begins: .2158 is where the line lies in the drawing, as a part of its width */
+  :root:not([data-font=sans]) .hero{--start:max(var(--room),1.25rem);--full:min(100vw - 2.5rem,39rem);--markw:calc(var(--full)*.9);--over:.2rem;--line:calc(var(--markw)*.2158 + var(--over));
     --beside:calc(var(--markw)*.466 - .2rem);padding-bottom:1.25rem;
     background:linear-gradient(var(--night),#132d52) 0 0/100% var(--line) no-repeat,linear-gradient(#173b6c var(--line),var(--deep2) 84%,color-mix(in srgb,var(--deep2) 72%,#000))}
   :root:not([data-font=sans]) .hero h1{display:block;flex:none;width:var(--markw);height:auto;padding:var(--over) 0 0;direction:ltr}
@@ -13,15 +13,15 @@
   :root:not([data-font=sans]) .mark{display:block;width:100%;height:auto;overflow:visible}
   :root:not([data-font=sans]) .hero h1::before,:root:not([data-font=sans]) .hero::before,:root:not([data-font=sans]) .hero::after,:root:not([data-font=sans]) .why::before{display:none}
   /* the line under the name stands beside the cross, under the water line. Both share one cell of a grid, so the opening grows with whichever is taller.
-     --beside is the room from the cross to the end of the name: the cross stands at .489 of the drawing */
+     --beside is the room from the cross to the end of the name: the cross stands at .489 of the drawing. In English the line may use the room after the name too */
   :root:not([data-font=sans]) .hero header{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;justify-items:start}
   :root:not([data-font=sans]) .hero h1,:root:not([data-font=sans]) .hero .why{grid-area:1/1}
-  :root:not([data-font=sans]) .hero .why{width:var(--beside);margin:calc(var(--line) + var(--markw)*.037) 0 0;margin-inline-start:calc(var(--markw) - var(--beside));font-size:clamp(min(1.06rem,6.2vw),4.7vw,1.6rem);line-height:1.36}
-  :root[dir=rtl]:not([data-font=sans]) .hero .why{margin-inline-start:0;font-size:clamp(min(1.1rem,6.2vw),5.5vw,1.6rem);line-height:1.55}
+  :root:not([data-font=sans]) .hero .why{width:calc(var(--full) - var(--markw) + var(--beside));margin:calc(var(--line) + var(--markw)*.045) 0 0;margin-inline-start:calc(var(--markw) - var(--beside));font-size:clamp(min(1.06rem,6.2vw),4.7vw,1.6rem);line-height:1.36}
+  :root[dir=rtl]:not([data-font=sans]) .hero .why{width:var(--beside);margin-inline-start:0;font-size:clamp(min(1.1rem,6.2vw),5.15vw,1.6rem);line-height:1.55}
 }
 /* the bar stands inside the opening there, so the star begins lower */
 @media screen and (min-width:1024px){
-  :root:not([data-font=sans]) .hero{--markw:34rem;--over:3.4rem;padding-bottom:2.2rem}
+  :root:not([data-font=sans]) .hero{--full:34rem;--markw:30rem;--over:3.4rem;padding-bottom:2.2rem}
 }
 /* a device set to its own strong colours would put the pale letters on white: the opening keeps its blue there */
 @media (forced-colors:active){:root:not([data-font=sans]) .hero{forced-color-adjust:none}}
