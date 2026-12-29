@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded',function(){
     count('Opened from the home page',{article:name(a),by:part?'Part '+(Array.prototype.indexOf.call(part.parentNode.children,part)+1):a.closest('.open')?'Button':a.closest('h2')?'Title':'Line under the title'});
   });
   on('.inside summary',function(b){if(!b.parentNode.open) first('Looked inside '+name(b))});
-  on('.mail,.end .write',function(a){count('Went to Write to us',{from:a.closest('.end')?'End':'Top'})});
+  on('.mail',function(){count('Went to Write to us')});
   on('.lang a',function(a){if(a.lang!==document.documentElement.lang) count('Switched to '+({en:'English',fa:'Farsi',ar:'Arabic'}[a.lang]||a.lang))});
   on('[data-set-theme]',function(b){first('Chose '+b.dataset.setTheme+' background')});
   on('[data-set-font]',function(b){first('Chose '+(b.dataset.setFont==='sans'?'easy read':'serif')+' typeface')});
