@@ -1,0 +1,80 @@
+/* Write to us, in every language. The colours, the opening and the buttons come from style.css; the bar at the top, Display and the end
+   of the page come from home.css. Both go first. What follows is the form */
+:root{--colw:calc(38rem + var(--pad)*2)}
+/* the way home stands at the head of the page, across from the languages: the mark alone where there is no room for the word */
+.show .home{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;padding:0 1.1rem;border-radius:999px;background:#ffffff1a;color:#fff;text-decoration:none}
+.show .home:hover{background:#ffffff30}
+.show .home:focus-visible{outline-color:#fff}
+.show .home .cross{stroke:#fff}
+.show .home .star{fill:#fff}
+/* with the way home in it the bar is longer than on the home page, so it keeps a line of its own up to a wider page */
+@media (min-width:860px) and (max-width:1099px){
+  .show{position:relative;top:auto;inset-inline-end:auto;justify-content:flex-end;padding:.5rem .75rem .1rem;background:var(--night)}
+  .show .panel{inset-inline-end:.75rem}
+  main{min-height:calc(100svh - 3.35rem)}
+  .why::before{-webkit-mask:linear-gradient(transparent 3rem,#000 8rem);mask:linear-gradient(transparent 3rem,#000 8rem)}
+}
+@media (max-width:1099px){.show .home{margin-inline-end:auto}}
+@media (max-width:480px){.show .home{justify-content:center;width:2.75rem;padding:0;font-size:0;gap:0}}
+/* the title in Farsi is longer, and stays on one line */
+[lang=fa] .hero{--title:clamp(1.6rem,min(9.8vw,2.25rem + 3.2vw),3.2rem)}
+
+/* blue light falls from the opening into the page, as it does at each part of an article */
+.paper{flex:1 0 auto;padding:2.2rem 0 4.5rem;background:linear-gradient(var(--fall),transparent) 0 0/100% 18rem no-repeat;font:var(--small)/1.5 var(--ui)}
+.letter[hidden],.sent[hidden],.letter [hidden],.sent [hidden]{display:none}
+.letter fieldset{min-width:0;margin:0;padding:0;border:0}
+.letter legend,.letter .ask{display:block;margin:0 0 .6rem;padding:0;color:var(--head);font-weight:700}
+.letter .ask{margin-top:1.7rem}
+.letter .ask small{margin-inline-start:.35em;color:var(--muted);font-size:max(15px,.92em);font-weight:400}
+
+/* the article they came from, which they can take off */
+.about{display:flex;align-items:center;gap:.3em;width:fit-content;max-width:100%;margin:0 0 1.5rem;padding-inline:1.1rem .15rem;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line1);color:var(--muted)}
+.about b{color:var(--ink)}
+.about button{display:grid;place-items:center;width:2.75rem;min-height:2.75rem;padding:0;border:0;border-radius:50%;background:none;color:var(--muted)}
+.about button:hover{color:var(--ink)}
+.about svg{width:.8rem;height:.8rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* two by two, or one under another where the text is large for the page */
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(var(--least,8em),40%)),1fr));gap:.55rem;font-size:.95em}
+[dir=rtl] .picks{--least:7em}
+.pick{position:relative}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-height:2.9rem;padding:.35rem .4rem;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--edge);color:var(--ink);line-height:1.25;text-align:center;transition:background-color .15s,box-shadow .15s}
+.pick input:hover+span{box-shadow:inset 0 0 0 1px var(--accent)}
+.pick input:checked+span{background:var(--accent);box-shadow:none;color:var(--bg);font-weight:700}
+.pick input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+:root{--edge:color-mix(in srgb,var(--muted) 62%,var(--bg))}
+
+/* never under 16px: an iPhone zooms the page into anything smaller */
+.letter textarea,.letter input[type=email]{display:block;width:100%;border:1px solid var(--edge);border-radius:14px;background:var(--bg);color:var(--ink);font:max(17px,calc(var(--fs)*.84))/1.55 var(--ui)}
+.letter textarea{height:11rem;min-height:7rem;padding:.8rem 1rem;resize:vertical}
+/* where the browser can, the box grows with what is written */
+@supports (field-sizing:content){.letter textarea{field-sizing:content;height:auto;min-height:11rem;max-height:70vh}}
+.letter input[type=email]{min-height:3.1rem;padding:0 1rem}
+/* an address is always left to right; in Farsi and Arabic it still stands at the side the page begins at */
+[dir=rtl] .letter input[type=email]{text-align:right}
+.letter ::placeholder{color:var(--muted);opacity:1}
+.letter textarea:focus,.letter input[type=email]:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.letter [aria-invalid=true]{border-color:var(--rubric)}
+.wrong{margin:.5rem 0 0;color:var(--rubric);font-weight:700}
+[data-theme=dark] .wrong{color:#fff}
+
+.letter .go{min-width:10rem;min-height:3.1rem;margin-top:1.9rem;padding:0 1.9rem;border:0;border-radius:999px;background:var(--cta);color:#fff;font-weight:700;font-size:max(17px,calc(var(--fs)*.81));box-shadow:0 1px 2px #0003}
+.letter .go:hover{background:color-mix(in srgb,var(--cta) 88%,#000)}
+.letter .go[aria-disabled=true]{opacity:.75;cursor:default}
+/* for programs that fill in every box they find; nobody sees it */
+.trap{display:none}
+/* about the whole message, so it stands with the button and not with the box above it */
+#failed{margin:1.7rem 0 -.6rem}
+
+/* after it is sent */
+.sent{outline:none}
+.sent h2{margin:0 0 .5rem;color:var(--head);font:600 calc(var(--fs)*1.9)/1.2 var(--title-face)}
+.sent h2::before{content:"";display:block;width:64px;height:12px;margin:0 0 1rem;background:var(--rubric);-webkit-mask:var(--wave) no-repeat;mask:var(--wave) no-repeat;--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='12'%3E%3Cpath d='M2 6Q9.5 0 17 6T32 6T47 6T62 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+[dir=rtl] .sent h2::before{transform:scaleX(-1)}
+.sent p{margin:0 0 .6rem;font-size:max(17px,calc(var(--fs)*.84))}
+.sent bdi{font-weight:700;overflow-wrap:anywhere}
+.sent .on{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+
+@media (max-width:600px){.paper{padding-top:1.7rem}}
+@media print{.paper{background:none}}
