@@ -1,0 +1,104 @@
+/* the home page, in every language. The look comes from the reading pages (style.css, which goes first): each <article> here is one entry,
+   and its h2 brings the line, the light, the cross and the wavy mark. What follows only lays the entries out */
+:root{--side:0px;--top:0px;--colw:calc(62rem + var(--pad)*2)}
+/* small words grow with the reader's text size, and never go below where they start */
+:root{--small:max(16px,calc(var(--fs)*.78))}
+body{padding:0}
+main{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:0;background:none}
+main>*{flex:none;width:100%}
+
+/* the language and Display, as at the head of the articles and in the same corner. On a wide page they stand inside the opening;
+   on a narrow one they have a line of their own above it, in the colour the opening begins with */
+.show{position:absolute;z-index:10;top:calc(.75rem + env(safe-area-inset-top));inset-inline-end:max(1rem,env(safe-area-inset-right));display:flex;align-items:center;gap:.5rem;font:16px var(--ui)}
+.show .lang{border-radius:999px;background:#ffffff1a}
+.show .lang a{min-height:2.375rem;padding:0 .85rem;border-radius:999px;color:var(--stop)}
+.show .lang a:hover{color:#fff}
+.show .lang a[aria-current]{background:#ffffff30;color:#fff;box-shadow:none}
+#aa{min-height:2.75rem;padding:0 1.1rem;border:0;border-radius:999px;background:#ffffff1a;color:#fff}
+#aa:hover,#aa[aria-expanded=true]{background:#ffffff30}
+.show .lang :focus-visible,#aa:focus-visible{outline-color:#fff}
+.show .panel{top:calc(100% + .4rem);inset-inline-end:0}
+@media (max-width:859px){
+  .show{position:relative;top:auto;inset-inline-end:auto;justify-content:flex-end;padding:calc(.5rem + env(safe-area-inset-top)) .75rem .1rem;background:var(--night)}
+  .show .panel{inset-inline-end:.75rem}
+  main{min-height:calc(100svh - 3.35rem)}
+  /* the glow of the star comes up out of the dark there, so no edge shows between the two */
+  .why::before{-webkit-mask:linear-gradient(transparent 3rem,#000 8rem);mask:linear-gradient(transparent 3rem,#000 8rem)}
+}
+@media (max-width:560px){
+  .show .lang a{padding:0 .7rem}
+  #aa{display:flex;align-items:center;justify-content:center;width:2.75rem;padding:0;font-size:0}
+}
+@media (max-width:365px){.show .lang a{padding:0 .5rem}}
+.hero{padding-bottom:2.2rem;margin:0}
+.hero .why{margin-bottom:0}
+/* the name of the site is one mark in every language */
+:root[dir=rtl]:not([data-font=sans]) .hero h1{font-family:Garamond,Literata,Georgia,serif;line-height:1.1;letter-spacing:-.01em}
+
+main>.col{container-type:normal}
+article{position:relative;line-height:1.5}
+article+article{margin-top:8.4rem}
+/* the first entry begins at the edge of the opening, whose cross stands over it already */
+article:first-child{margin-top:2.9rem}
+article:first-child h2::after{top:-2.9rem;height:18rem;background:linear-gradient(var(--fall),transparent)}
+article h2{position:static;margin:0 0 .3em;font-size:2.1em}
+article h2,[dir=rtl] article h2{--side-room:max(1rem,(100cqw - 62rem)/2 - .2rem)}
+article h2 .part{font-size:.5em}
+article h2 a{color:inherit;text-decoration:none}
+article h2 a:hover{text-decoration:underline;text-decoration-thickness:1px}
+article .date{margin:0 0 .95em;font:max(14px,calc(var(--fs)*.69))/1.4 var(--ui);color:var(--muted)}
+[data-theme=dark] article .date{color:#c6d5ef}
+article .line{margin:0 0 1.15em;font-style:italic;font-size:1.08em;line-height:1.45;text-wrap:balance}
+article .line a{color:inherit;text-decoration:none}
+.open{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.1rem;font:var(--small)/1.5 var(--ui);color:var(--muted)}
+.open a{display:inline-grid;place-items:center;min-height:3.1rem;padding:0 1.7rem;border-radius:999px;background:var(--cta);color:#fff;font-weight:700;font-size:max(17px,calc(var(--fs)*.81));text-decoration:none;box-shadow:0 1px 2px #0003}
+.open a:hover{background:color-mix(in srgb,var(--cta) 88%,#000)}
+.open span span{display:block}
+.soon h2{color:color-mix(in srgb,var(--head) 72%,var(--bg))}
+[data-theme=dark] .soon h2{color:#d3e0f6}
+article:last-child{padding-bottom:5rem}
+
+/* the parts of an article, as in its own contents: folded away on a phone, open beside the title where there is room */
+.inside{margin-top:1.1rem;font:var(--small)/1.35 var(--ui)}
+.inside summary{display:flex;align-items:center;gap:.55rem;width:fit-content;min-height:2.75rem;color:var(--accent);cursor:pointer;list-style:none}
+.inside summary::-webkit-details-marker{display:none}
+.inside summary::after{content:"";width:.5rem;height:.5rem;border:solid currentColor;border-width:0 1.8px 1.8px 0;rotate:45deg;translate:0 -.12rem;transition:rotate .2s,translate .2s}
+.inside[open] summary::after{rotate:225deg;translate:0 .12rem}
+.inside ol{list-style:none;margin:.2rem 0 0;padding:0;counter-reset:n}
+.inside li{position:relative;margin:0;padding:0;counter-increment:n}
+.inside li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:calc(.7em - 1px);top:1.35em;width:2px;height:100%;background:color-mix(in srgb,var(--muted) 30%,var(--bg))}
+.inside li a{position:relative;z-index:1;display:block;padding-block:.65em;padding-inline:2.2em 0;color:var(--ink);text-decoration:none}
+.inside li a:hover{text-decoration:underline;text-underline-offset:.2em}
+.inside li a::before{content:counter(n);position:absolute;inset-inline-start:0;top:.867em;box-sizing:border-box;display:grid;place-items:center;width:1.867em;height:1.867em;border:1.5px solid var(--blood);border-radius:50%;background:var(--bg);font:700 .75em/1 var(--ui);color:color-mix(in srgb,var(--rubric) 70%,var(--ink))}
+[lang=fa] .inside ol{list-style:none}
+[lang=fa] .inside li a::before{content:counter(n,persian)}
+[data-theme=dark] .inside li a::before{border-color:var(--rubric);color:#fff}
+
+/* Farsi and Arabic: taller lines, nothing slanted, and titles a little smaller, as in the articles */
+[dir=rtl] article{line-height:1.7}
+[dir=rtl] article h2{font-size:1.9em;margin-bottom:.1em}
+[dir=rtl] article .line{font-style:normal;line-height:1.75}
+
+/* the page ends as it opened, in the deep blue, with the mark of the site */
+.end{position:relative;z-index:1;display:grid;place-items:center;margin-top:auto;padding:1.5rem 0 calc(1.5rem + env(safe-area-inset-bottom));background:linear-gradient(var(--sea),var(--deep2))}
+.end svg{display:block;width:1.35rem;height:1.9rem}
+.end .cross{fill:none;stroke:#ffffffb3;stroke-width:1.4;stroke-linecap:round}
+.end .star{fill:#fff}
+
+@media (min-width:860px){
+  .hero{padding-bottom:3rem}
+  article{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--small)*20.5);grid-template-rows:auto auto 1fr;column-gap:4rem}
+  article>*{grid-column:1}
+  .inside{grid-column:2;grid-row:1/4;margin:2.1rem 0 0}
+  .inside summary{min-height:0;margin-bottom:.5rem;color:var(--ink);font-weight:700;pointer-events:none}
+  .inside summary::after{display:none}
+  .inside li a{padding-block:.5em}
+  .inside li a::before{top:.667em}
+}
+@media (max-width:600px){
+  article:first-child{margin-top:2.3rem}
+  article:first-child h2::after{top:-2.3rem}
+  article h2{font-size:2em}
+  [dir=rtl] article h2{font-size:1.8em}
+}
+@media print{.show,.end{display:none}}
