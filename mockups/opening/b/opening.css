@@ -1,0 +1,12 @@
+/* B: the name is the picture. The drawing stands in place of the letters; the real words are still the heading, for those who listen to the page and for search engines.
+   With the Easy read typeface the page keeps the plain name and the cross beside it, as before */
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:root[data-font=sans] .said{position:static;width:auto;height:auto;clip-path:none}
+.mark{display:none}
+:root:not([data-font=sans]) .hero{--start:max(var(--room),1.25rem);--markw:min(100vw - 2.5rem,39rem);--line:calc(var(--markw)*0.2158 + var(--over));--over:.2rem;padding-bottom:1.6rem;
+  background:linear-gradient(var(--night),#1e4474) 0 0/100% var(--line) no-repeat,linear-gradient(#173b6c var(--line),var(--deep2) 84%,color-mix(in srgb,var(--deep2) 72%,#000))}
+:root:not([data-font=sans]) .mark{display:block;width:100%;height:auto;overflow:visible}
+:root:not([data-font=sans]) .hero h1{display:block;flex:none;width:var(--markw);height:auto;padding:var(--over) 0 0;line-height:0;direction:ltr}
+:root:not([data-font=sans]) .hero h1::before,:root:not([data-font=sans]) .hero::before,:root:not([data-font=sans]) .hero::after,:root:not([data-font=sans]) .why::before{display:none}
+:root:not([data-font=sans]) .hero .why{margin-block:0}
+@media (min-width:1024px){:root:not([data-font=sans]) .hero{--over:3.4rem;--markw:34rem;padding-bottom:2.2rem}}

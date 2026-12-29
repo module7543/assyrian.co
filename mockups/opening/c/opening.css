@@ -1,0 +1,27 @@
+/* C: a real cross stands beside the name, cut from its museum photograph and lit from behind. No words stand on it, and it is never mirrored: it bears letters and a face.
+   The words and the cross share a grid, so either direction of reading works of itself. The cross's room is kept from the start, so nothing moves while it loads */
+.hero{--start:max(var(--room),1.25rem);--leaf:clamp(6.6rem,36.5vw,9.2rem);--title:clamp(1.6rem,min(10.4vw,2.25rem + 3.2vw),3.9rem);padding-bottom:1.35rem;
+  background:linear-gradient(var(--night),#1a4175 58%,var(--deep2))}
+[data-font=sans] .hero{--title:clamp(1.3rem,min(8.3vw,2.25rem + 3.2vw),3.9rem)}
+.hero .col{padding-inline-end:max(var(--room),.9rem)}
+.hero header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;gap:0 .8rem;align-items:start;padding-top:.55rem}
+.hero::before,.hero::after,.hero h1::before,.why::before{display:none}
+.hero h1{grid-column:1;grid-row:1;height:auto;padding:0;line-height:1.15;white-space:nowrap}
+.hero .why{grid-column:1;grid-row:2;margin:.45rem 0 0;font-size:clamp(1.1rem,5.1vw,1.25rem);line-height:1.36}
+[dir=rtl] .hero .why{line-height:1.6;font-size:1.18rem}
+.leaf{display:contents}
+.leaf img{grid-column:2;grid-row:1/4;display:block;width:var(--leaf);height:auto;aspect-ratio:480/717;overflow:hidden;font-size:0;color:transparent;filter:drop-shadow(0 5px 10px #0009)}
+/* the light behind it */
+.hero header{background:radial-gradient(closest-side,#8fbaf566,#8fbaf526 50%,#8fbaf500) no-repeat calc(100% + 3.4rem) 0/calc(var(--leaf) + 6.8rem) 13.5rem}
+[dir=rtl] .hero header{background-position:-3.4rem 0}
+.cap{grid-column:1;grid-row:3;margin-top:.75rem;font:14px/1.42 var(--ui);color:var(--stop);text-wrap:pretty}
+[dir=rtl] .cap{line-height:1.6}
+@media (min-width:760px){
+  .hero{--leaf:12rem;padding-bottom:2rem}
+  .hero header{padding-top:1.6rem;column-gap:3rem;background-size:24rem 18rem;background-position:calc(100% + 6rem) 0}
+  [dir=rtl] .hero header{background-position:-6rem 0}
+  .hero .why{font-size:1.4rem}.cap{max-width:30rem;font-size:15px}
+}
+@media (min-width:1024px){.hero{--leaf:11.8rem}.hero header{padding-top:4.4rem;grid-template-columns:auto auto;justify-content:start;column-gap:4.5rem;background:none}
+  .hero{background:radial-gradient(18rem 13rem at calc(var(--room) + 47rem) 11rem,#8fbaf540,#8fbaf500),linear-gradient(var(--night),#1a4175 58%,var(--deep2))}
+  [dir=rtl] .hero{background:radial-gradient(18rem 13rem at calc(100% - var(--room) - 37rem) 11rem,#8fbaf540,#8fbaf500),linear-gradient(var(--night),#1a4175 58%,var(--deep2))}}
