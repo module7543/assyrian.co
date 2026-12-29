@@ -191,11 +191,30 @@
     place={block:b, part:Math.min(1,(line-r.top)/r.height), past:Math.max(0,line-r.bottom)};
   }
   function keep(){
-    across=article.offsetWidth; if(!place) return;
+    across=article.offsetWidth;
+    if(goal){
+      var d=depth(goal);
+      if(Math.abs(d-spot)>1){spot=d; goal.scrollIntoView({behavior:'instant'})}
+      return;
+    }
+    if(!place) return;
     var r=place.block.getBoundingClientRect(), off=r.top+r.height*place.part+place.past-line;
     if(Math.abs(off)>1) scrollBy({top:off,behavior:'instant'});
     put=turn=scrollY; spy();
     if(along) glide(true);
+  }
+  /* someone who opens a link to a section is on the way to its heading. The typeface can arrive while the page is still gliding there, and the
+     text then grows or shrinks under it: when the heading has moved, go straight to where it is now. This ends when the reader touches the page,
+     or soon after the typeface is in. A page that is reloaded or gone back to is left where the browser puts it */
+  var goal=null, spot=0;
+  function depth(b){return b.getBoundingClientRect().top+scrollY}
+  try{
+    if(document.fonts&&performance.getEntriesByType('navigation')[0].type==='navigate') goal=blocks.filter(function(b){return b.id&&'#'+b.id===location.hash})[0]||null;
+  }catch(e){}
+  if(goal){
+    spot=depth(goal);
+    ['wheel','touchstart','pointerdown','keydown'].forEach(function(n){addEventListener(n,function(){goal=null},{passive:true,once:true})});
+    document.fonts.ready.then(function(){setTimeout(function(){goal=null},2000)});
   }
   addEventListener('scroll',mark,{passive:true});
   if(window.ResizeObserver){var reflow=new ResizeObserver(keep); reflow.observe(article); reflow.observe($('.hero'))}
