@@ -39,14 +39,11 @@ button:active{opacity:.82}
 .top>button{background:none;border-color:transparent}
 .top>button:hover,.top>button[aria-expanded=true]{background:var(--panel);border-color:transparent}
 #menu{display:none}
-/* the way back to the top: the star and cross of the opening, small. It comes in once the opening has gone by */
-.home{flex:none;display:flex;align-items:center;gap:.45rem;min-height:2.5rem;padding:0 .75rem;margin-inline-start:-.5rem;border-radius:8px;color:var(--ink);text-decoration:none;opacity:0;visibility:hidden;transition:opacity .25s,background-color .15s}
-.below .home{opacity:1;visibility:inherit}
-.home:hover{background:var(--panel)}
-.home svg{flex:none;width:1.25rem;height:1.75rem;overflow:visible}
-.home .cross{fill:none;stroke:var(--rubric);stroke-width:2;stroke-linecap:round}
-.home .star{fill:var(--accent);transform-origin:10px 6px;transition:transform .5s var(--calm)}
-.home:hover .star{transform:rotate(90deg) scale(1.2)}
+/* the way back to the top: a plain arrow, since the star and cross lead home. It comes in once the opening has gone by */
+.up{flex:none;display:flex;align-items:center;gap:.45rem;min-height:2.5rem;padding:0 .75rem;margin-inline-start:-.5rem;border-radius:8px;color:var(--ink);text-decoration:none;opacity:0;visibility:hidden;transition:opacity .25s,background-color .15s}
+.below .up{opacity:1;visibility:inherit}
+.up:hover{background:var(--panel)}
+.up svg{flex:none;width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
 .panel{position:absolute;inset-inline-end:1rem;top:calc(var(--top) + .4rem);width:20rem;max-width:calc(100vw - 1.5rem);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem;box-shadow:0 14px 40px #0a234733}
 .panel{animation:appear .16s ease-out}
@@ -89,8 +86,8 @@ button:active{opacity:.82}
 a.pass{border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;transition:border-color .15s}
 a.pass:hover{border-color:var(--accent)}
 
-.side{position:fixed;top:0;bottom:var(--player);inset-inline-start:0;width:var(--side);overflow-y:auto;background:linear-gradient(var(--panel) 5rem,color-mix(in srgb,var(--wash) 55%,var(--panel)));border-inline-end:1px solid var(--line);padding:1.25rem 1rem 2rem;font-family:var(--ui);font-size:16px;line-height:1.35;z-index:20}
-.side-head{position:sticky;top:-1.25rem;margin:-1.25rem -1rem 0;padding:1.25rem 1.6rem .75rem 1rem;background:var(--panel);z-index:3;display:flex;align-items:baseline;justify-content:space-between}
+.side{position:fixed;top:0;bottom:var(--player);inset-inline-start:0;width:var(--side);overflow-y:auto;background:linear-gradient(var(--panel) 7rem,color-mix(in srgb,var(--wash) 55%,var(--panel)));border-inline-end:1px solid var(--line);padding:1.25rem 1rem 2rem;font-family:var(--ui);font-size:16px;line-height:1.35;z-index:20}
+.side-head{position:sticky;top:-1.25rem;margin:-1.25rem -1rem 0;padding:.5rem 1.6rem .75rem 1rem;background:var(--panel);z-index:3;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
 [dir=rtl] .side-head{padding-inline:1rem 1.6rem}
 .side h2{font:700 1rem var(--ui);margin:0;padding-inline-start:.6rem}
 .meter{margin:0;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -124,12 +121,16 @@ a.pass:hover{border-color:var(--accent)}
 #side a.now::before{background:var(--bead);color:#fff;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--blood)}
 #side a.now::after{background:linear-gradient(var(--blood) var(--p,0%),var(--rail) var(--p,0%))}
 
-/* the way to the other articles, under the contents: not one of the stops, so it stands off the line, with the mark of the site */
-.side .all{display:flex;align-items:center;gap:.75rem;margin-top:.9rem;padding:.6rem;padding-inline-start:calc(var(--x) - .625rem)}
-.side .all::before,.side .all::after{display:none}
-.all svg{flex:none;width:1.25rem;height:1.75rem}
-.all .cross{fill:none;stroke:var(--rubric);stroke-width:2;stroke-linecap:round}
-.all .star{fill:var(--accent)}
+/* the way home: the mark of the site and one word, the same wherever it stands. At the head of the contents, which a wide page keeps open;
+   in the opening, where the contents are put away; and after the last words */
+.home svg{flex:none;width:1.1rem;height:1.55rem;overflow:visible}
+.home .cross{fill:none;stroke:var(--rubric);stroke-width:2;stroke-linecap:round}
+.home .star{fill:var(--accent);stroke:none;transform-origin:10px 6px;transition:transform .5s var(--calm)}
+.home:hover .star{transform:rotate(90deg) scale(1.2)}
+.side .home{flex:1 0 100%;display:flex;align-items:center;gap:.7rem;min-height:2.5rem;margin-bottom:.55rem;padding:0 .6rem;font-weight:700}
+.side .home::before,.side .home::after{display:none}
+.hero .home .cross{stroke:#fff}
+.hero .home .star{fill:#fff}
 
 main{container-type:inline-size;font-size:var(--fs);margin-inline-start:var(--side);padding:var(--top) 0 5rem;background:linear-gradient(var(--wash),transparent) 0 0/100% 34rem no-repeat}
 .col{max-width:var(--colw);margin:0 auto;padding:0 var(--pad);font-size:var(--fs)}
@@ -281,7 +282,7 @@ article h2 .hplay{background:#ffffffc0}
 @media (max-width:560px){
   .lang a{padding:0 .55rem}
   .top .where{visibility:hidden}
-  .top #menu,.top #aa,.top .home{flex:none;gap:0;display:flex;align-items:center;justify-content:center;width:2.6rem;padding:0;font-size:0}
+  .top #menu,.top #aa,.top .up{flex:none;gap:0;display:flex;align-items:center;justify-content:center;width:2.6rem;padding:0;font-size:0}
   #menu::before{content:"";width:1.3rem;height:1.3rem;background:currentColor;--list:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 4.500h11M7 10h11M7 15.500h11M2.500 4.500h.01M2.500 10h.01M2.500 15.500h.01' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");-webkit-mask:var(--list) center/contain no-repeat;mask:var(--list) center/contain no-repeat}
   [dir=rtl] #menu::before{transform:scaleX(-1)}
   #aa::before{content:"Aa";content:"Aa"/"";font:600 1.2rem/1 Literata,Georgia,serif}
@@ -290,7 +291,7 @@ article h2 .hplay{background:#ffffffc0}
   :root{--top:3rem;--pad:1.2rem}
   .top{inset-inline-start:0;gap:.35rem;padding:0 .5rem;transition:transform .28s var(--calm),visibility .28s}
   .progress{inset-inline-start:0;transition:transform .28s var(--calm)}
-  .top>button,.home{padding:0 .65rem;margin:0}
+  .top>button,.up{padding:0 .65rem;margin:0}
   .lang a{min-height:1.95rem}
   /* reading down puts the bar away; any scroll up brings it back */
   .tucked .top:not(:focus-within){transform:translateY(-100%);visibility:hidden}
@@ -302,9 +303,11 @@ article h2 .hplay{background:#ffffffc0}
   .scrim{display:block;position:fixed;inset:0;background:#06122699;z-index:15;opacity:0;visibility:hidden;transition:opacity .28s var(--calm),visibility .28s}
   body.open .scrim{opacity:1;visibility:visible}
   .side-head{align-items:center;padding-inline-end:.5rem}
+  .side .home{flex:1 0 calc(100% - 3.5rem)}
+  .hero .home{display:inline-flex}
   [dir=rtl] .side-head{padding-inline:1rem .5rem}
   .side .meter{margin-inline-start:auto}
-  .shut{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;min-height:0;margin-block:-.75rem;padding:0;background:none;border-color:transparent;color:var(--muted)}
+  .shut{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;min-height:0;margin-block:-.1rem .45rem;padding:0;background:none;border-color:transparent;color:var(--muted)}
   .shut svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
   body.open .top{z-index:14}
   body.open .player{z-index:14}
@@ -321,6 +324,7 @@ article h2 .hplay{background:#ffffffc0}
 @media (max-width:760px){
   #share{display:none}
   .hero .pass{display:inline-flex}
+  .hero .pass+.home{margin-inline-start:-.6rem}
   .player{grid-template:"label label" auto "track track" auto "buttons speed" auto/1fr auto;padding:.3rem .6rem calc(.45rem + env(safe-area-inset-bottom));column-gap:.35rem}
   .player:not(.begun) .label{display:none}
   .player .label{font-size:14px;padding-top:.15rem}
@@ -341,7 +345,7 @@ article h2 .hplay{background:#ffffffc0}
 }
 @media (max-width:365px){
   .top{gap:.15rem;padding:0 .3rem}
-  .top #menu,.top #aa,.top .home{width:2.2rem}
+  .top #menu,.top #aa,.top .up{width:2.2rem}
   .lang a{padding:0 .4rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
