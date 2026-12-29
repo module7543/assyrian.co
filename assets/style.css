@@ -142,6 +142,9 @@ main{container-type:inline-size;font-size:var(--fs);margin-inline-start:var(--si
   --start:max(var(--room),clamp(3.9rem,2.3rem + 8vw,6.2rem));--light:calc(var(--start) - clamp(1.5rem,var(--start)*.37,4.6rem));--arm:clamp(2.2rem,1.6rem + var(--start)*.2,3.6rem);--spark:clamp(2.1rem,var(--start)*.45,2.9rem)}
 .hero{--title:clamp(2.5rem,min(12.5vw,2.25rem + 3.2vw),3.9rem);--star:calc(var(--title)*.667 + .9rem);--water:calc(var(--title)*1.55 + 1.25rem);position:relative;isolation:isolate;overflow:hidden;margin-bottom:var(--gap);padding-bottom:1.6rem;color:#fff;
   background:linear-gradient(var(--night),var(--dusk)) 0 0/100% var(--water) no-repeat,linear-gradient(var(--sea) var(--water),var(--deep2) 82%,color-mix(in srgb,var(--deep2) 72%,#000))}
+/* a longer title, such as What Is Faith?, is a little smaller on phones, so that it stays on one line */
+.hero.long{--title:clamp(1.6rem,min(14vw - .55rem,2.25rem + 3.2vw),3.9rem)}
+[data-font=sans] .hero.long{--title:clamp(1.6rem,min(12.2vw - .5rem,2.25rem + 3.2vw),3.9rem)}
 .hero .col{max-width:none;padding-inline:var(--start) var(--room)}
 .hero header{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.25rem}
 .hero h1{box-sizing:border-box;flex:0 0 100%;display:flex;gap:.24em;align-items:center;height:var(--water);margin-block:0;padding-top:.05em;font:600 calc(var(--title)*1.12)/1.1 var(--title-face);letter-spacing:-.01em}
@@ -196,6 +199,8 @@ article li{margin-bottom:.45em}
 article ul,article ol{margin:0 0 1.3em;padding-inline-start:1.25em}
 article ol li{padding-inline-start:.2em}
 article li::marker{color:var(--rubric)}
+/* a longer quotation is set in by as much as a list */
+article blockquote{margin:0;padding-inline-start:1.25em}
 /* the sentence being read aloud */
 ::highlight(reading){background-color:#cfe0f6}
 [data-theme=dark] ::highlight(reading){background-color:#3a63a0}
@@ -362,9 +367,8 @@ article h2 .hplay{background:#ffffffc0}
   .hero h1{display:block;height:auto;margin:0;padding:0;font-size:26pt}
   .why{margin:.15em 0 .5em;font-size:13pt;color:#000}
   .meta{font-size:9.5pt;color:#444}
-  .meta::after{content:"assyrian.co/whyjesus"}
-  [lang=fa] .meta::after{content:"assyrian.co/whyjesus/fa"}
-  [lang=ar] .meta::after{content:"assyrian.co/whyjesus/ar"}
+  /* each page gives its own address */
+  .meta::after{content:attr(data-address)}
   article{line-height:1.5}
   [dir=rtl] article{line-height:1.85}
   article p,article li{orphans:3;widows:3}

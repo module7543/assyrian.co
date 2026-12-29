@@ -1,8 +1,10 @@
 (function(){
   var root=document.documentElement, $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
   var W=window.WJ, fa=W.lang==='fa';
-  /* display settings are shared between languages; the places in the audio and in the text are not */
-  function key(k){return 'wj-'+(W.lang!=='en'&&(k==='at'||k==='av'||k==='read')?W.lang+'-':'')+k}
+  /* display settings and the speed are shared by the whole site; the places in the audio and in the text belong to one article in one language.
+     Each article gives its own beginning for their names (W.place). Why Jesus gives none and keeps the names it has always had */
+  var mine=W.place||'wj-'+(W.lang!=='en'?W.lang+'-':'');
+  function key(k){return (k==='at'||k==='av'||k==='read'?mine:'wj-')+k}
   function get(k){try{return localStorage.getItem(key(k))}catch(e){return null}}
   function set(k,v){try{localStorage.setItem(key(k),v)}catch(e){}}
   function num(s){return fa?String(s).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]}):String(s)}
@@ -241,7 +243,9 @@
     if(saved>5&&saved<au.duration-10){au.currentTime=saved; seek.value=saved; show(saved)}
     saved=0;
   }
-  au.addEventListener('loadedmetadata',ready); if(au.readyState>0) ready();
+  /* Safari's engine can say that the recording has loaded before it knows how long it is, and not say when it does. The place to go to is
+     kept until then: ready() is asked again whenever the recording is about to play or be moved, and does nothing once the place is reached */
+  ['loadedmetadata','durationchange','play','playing'].forEach(function(n){au.addEventListener(n,ready)}); if(au.readyState>0) ready();
   au.playbackRate=+get('speed')||1; speed.value=String(au.playbackRate);
   play.onclick=function(){ if(au.paused) start(); else au.pause() };
   au.onplay=function(){play.textContent=W.pause}; au.onpause=function(){play.textContent=W.play;set('at',au.currentTime)};
@@ -250,8 +254,8 @@
   au.onerror=function(){play.textContent=W.retry};
   au.ontimeupdate=function(){ if(dragging) return; seek.value=au.currentTime; show(au.currentTime); if(Math.abs(au.currentTime-last)>5){last=au.currentTime;set('at',last)} };
   seek.oninput=function(){dragging=true; show(+seek.value)};
-  seek.onchange=function(){au.currentTime=+seek.value; dragging=false; set('at',seek.value)};
-  function skip(d){au.currentTime=Math.max(0,Math.min(au.duration||0,au.currentTime+d)); seek.value=au.currentTime; show(au.currentTime); set('at',au.currentTime)}
+  seek.onchange=function(){saved=0; au.currentTime=+seek.value; dragging=false; set('at',seek.value)};
+  function skip(d){ready(); au.currentTime=Math.max(0,Math.min(au.duration||0,au.currentTime+d)); seek.value=au.currentTime; show(au.currentTime); set('at',au.currentTime)}
   $$('[data-skip]').forEach(function(b){b.onclick=function(){skip(+b.dataset.skip)}});
   /* keyboard: K plays or pauses, J and L skip 10 seconds */
   document.addEventListener('keydown',function(e){
@@ -289,6 +293,7 @@
   listen.onclick=function(){play.click()};
   ['play','pause','timeupdate','seeked','ended'].forEach(function(n){au.addEventListener(n,function(){sync()})});
   au.addEventListener('play',function(){if(at>=0) reveal(links[at])});
+  if(saved>5&&saved<seek.max-10) seek.value=saved;
   show(+seek.value); sync();
 
   /* reading along: while the recording plays, the sentence being read is tinted, and the page keeps it in view.
@@ -397,10 +402,11 @@
 
   if(window.ResizeObserver) new ResizeObserver(function(){root.style.setProperty('--player',bar.offsetHeight+'px')}).observe(bar);
 
-  /* visitor counts (Umami, no cookies): visits, which parts were really read or listened to, how long people stay, and what they use; live site only */
-  var counting=true; /* set to false to pause */
+  /* visitor counts (Umami, no cookies): visits, which parts were really read or listened to, how long people stay, and what they use; live site only.
+     A page that says "counting": false in its own settings is not counted; take that out to count it */
+  var counting=true; /* set to false to pause every page */
   (function(){
-    if(!counting||['assyrian.co','www.assyrian.co'].indexOf(location.hostname)<0) return;
+    if(!counting||W.counting===false||['assyrian.co','www.assyrian.co'].indexOf(location.hostname)<0) return;
     var queue=[], js=document.createElement('script');
     function count(name,about){
       if(queue) queue.push([name,about]);
@@ -420,8 +426,9 @@
     js.onerror=function(){queue=null};
     document.head.appendChild(js);
 
-    /* the same names in every language; the page address tells them apart */
-    var names=['Introduction','The short answer','Part 1','Part 2','Part 3','Part 4','Part 5','Part 6','Part 7','Part 8','A prayer'],
+    /* what each part is called in the counts comes from the page (W.parts): the opening first, then one for each main heading.
+       They are the same names in every language of an article; the page address tells them apart */
+    var names=W.parts||[],
         parts=$$('article h2[data-t], #a-prayer'), stops=[0].concat(parts.map(function(h){return +h.dataset.t})),
         heard=stops.map(function(){return 0}), read=stops.map(function(){return 0}), from=null, played=false;
     function label(i){return ('0'+(i+1)).slice(-2)+' '+(names[i]||'Section')}
