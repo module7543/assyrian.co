@@ -41,17 +41,17 @@ i=(f'M{ix-128} -350C{ix-88} -364 {ix-38} -392 {ix+s-8} -426Q{ix+s} -430 {ix+s} -
    f'L{ix-s} -286C{ix-s} -326 {ix-58} -334 {ix-120} -330Q{ix-132} -337 {ix-128} -350Z')
 # a stroke of light: a hair at its ends and fuller in the middle
 def lens(x0,x1,y,t): m=(x0+x1)/2; return f'M{x0:.0f} {y}Q{m:.0f} {y-t:.1f} {x1:.0f} {y}Q{m:.0f} {y+t:.1f} {x0:.0f} {y}Z'
-# light on the water under the i
+# light on the water, in short strokes on both sides of the cross. It gathers under the line and goes out in the depth.
+# On the right there are only the first few, since the words of the page stand below them
 random.seed(11); G=[]
 y=BAR+70
-while y<END-60:
-    t=(y-BAR)/(END-BAR); half=(560*(1-t)**1.25+60)
+while y<END-300:
+    t=(y-BAR)/(END-BAR); half=560*(1-t)**1.6+40
     for side in (-1,1):
-        if random.random()<.92:
-            off=random.uniform(40,50+half*.5); ln=random.uniform(.3,.95)*half
-            x0=ix+side*off; x1=x0+side*ln
-            G.append((lens(min(x0,x1),max(x0,x1),y+random.uniform(-9,9),random.uniform(11,18)*(1-.45*t)),round(.8*(1-t)**1.1+.06,2)))
-    y+=random.uniform(44,66)*(1+.35*t)
+        off=random.uniform(44,52+half*.42); ln=random.uniform(.35,.8)*half
+        x0=ix+side*off; x1=x0+side*ln; d=lens(min(x0,x1),max(x0,x1),y+random.uniform(-9,9),random.uniform(11,17)*(1-.45*t))
+        if side<0 or y<BAR+135: G.append((d,round(.74*(1-t)**2+.04,2)))
+    y+=random.uniform(50,66)*(1+.5*t)
 glit={}
 for d,o in G: glit.setdefault(max(.08,round(o*8)/8),[]).append(d)
 pad=6; top=STAR-R-10; H=END-top
