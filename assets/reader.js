@@ -105,7 +105,7 @@
   aa.onclick=function(){showPanel(panel.hidden)};
   menu.onclick=function(){
     showPanel(false); showMenu(true);
-    var a=$('.side a.now')||$('.side a.on')||$('.side a'); a.focus({preventScroll:true}); reveal(a,true);
+    var a=$('.side a.now')||$('.side a.on')||$('.side ol a'); a.focus({preventScroll:true}); reveal(a,true);
   };
   $('.scrim').onclick=function(){showMenu(false)};
   /* someone using the keyboard goes back to the button they came from */
@@ -115,7 +115,7 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(sheet.open) return; showPanel(false);showMenu(false,document.body.classList.contains('open'))}});
 
   /* where am I */
-  var links=$$('.side a'), heads=links.map(function(a){return document.getElementById(a.hash.slice(1))}), current=null, ticking=false;
+  var links=$$('.side ol a'), heads=links.map(function(a){return document.getElementById(a.hash.slice(1))}), current=null, ticking=false;
   function spy(){
     ticking=false;
     var i=-1; for(var n=0;n<heads.length;n++){ if(heads[n].getBoundingClientRect().top<165) i=n; }
@@ -283,7 +283,7 @@
     seekTo(+h.dataset.t); start();
   });
   /* the contents move the audio only if it is already playing */
-  $$('.side a').forEach(function(a){a.addEventListener('click',function(){
+  $$('.side ol a').forEach(function(a){a.addEventListener('click',function(){
     var h=document.getElementById(a.hash.slice(1)); if(!au.paused&&h) seekTo(+h.dataset.t);
   })});
   listen.onclick=function(){play.click()};
@@ -458,7 +458,8 @@
 
     /* what people use */
     $('article').addEventListener('click',function(e){var h=e.target.closest('[data-t]'); if(h&&!String(getSelection())) count('Listened from a heading',{section:name(h).replace(/-/g,' ')})});
-    $$('.side a').forEach(function(a){a.addEventListener('click',function(){var h=document.getElementById(a.hash.slice(1)); if(h) count('Jumped from Contents',{section:name(h).replace(/-/g,' ')})})});
+    $$('.side ol a').forEach(function(a){a.addEventListener('click',function(){var h=document.getElementById(a.hash.slice(1)); if(h) count('Jumped from Contents',{section:name(h).replace(/-/g,' ')})})});
+    $$('.home').forEach(function(a){a.addEventListener('click',function(){count('Went to the home page',{from:a.closest('.hero')?'Opening':a.closest('.side')?'Contents':'End'})})});
     $$('.lang a').forEach(function(a){a.addEventListener('click',function(){if(a.dataset.lang!==W.lang) count('Switched to '+({en:'English',fa:'Farsi',ar:'Arabic'}[a.dataset.lang]||a.dataset.lang))})});
     $$('[data-set-theme]').forEach(function(b){b.addEventListener('click',function(){first('Chose '+b.dataset.setTheme+' background')})});
     $$('[data-set-font]').forEach(function(b){b.addEventListener('click',function(){first('Chose '+(b.dataset.setFont==='sans'?'easy read':'serif')+' typeface')})});
