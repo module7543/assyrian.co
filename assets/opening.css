@@ -1,0 +1,26 @@
+/* the opening of the home page, in every language: the name itself is the picture. The i of assyrian.co is the cross, its dot the star of the flag, and the line that
+   the letters stand on is the arm of the cross and the edge of the water. tools/mark.py draws it, and says where the letters come from.
+   Loaded by the three home pages only, after home.css. The words are still the heading (.said), for those who listen to the page and for search engines.
+   With the Easy read typeface, and on paper, the page keeps the plain name as style.css sets it */
+.mark{display:none}
+@media screen{
+  /* --markw is how wide the name is drawn, --over the room above its star, --line where the water begins: .2158 is where the line lies in the drawing, as a part of its width */
+  :root:not([data-font=sans]) .hero{--start:max(var(--room),1.25rem);--markw:min(100vw - 2.5rem,39rem);--over:.2rem;--line:calc(var(--markw)*.2158 + var(--over));padding-bottom:1.6rem;
+    background:linear-gradient(var(--night),#132d52) 0 0/100% var(--line) no-repeat,linear-gradient(#173b6c var(--line),var(--deep2) 84%,color-mix(in srgb,var(--deep2) 72%,#000))}
+  :root:not([data-font=sans]) .hero h1{display:block;flex:none;width:var(--markw);height:auto;padding:var(--over) 0 0;direction:ltr}
+  :root:not([data-font=sans]) .said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  :root:not([data-font=sans]) .mark{display:block;width:100%;height:auto;overflow:visible}
+  :root:not([data-font=sans]) .hero h1::before,:root:not([data-font=sans]) .hero::before,:root:not([data-font=sans]) .hero::after,:root:not([data-font=sans]) .why::before{display:none}
+  :root:not([data-font=sans]) .hero .why{margin-block:0}
+}
+/* the bar stands inside the opening there, so the star begins lower */
+@media screen and (min-width:1024px){
+  :root:not([data-font=sans]) .hero{--markw:34rem;--over:3.4rem;padding-bottom:2.2rem}
+}
+/* a device set to its own strong colours would put the pale letters on white: the opening keeps its blue there */
+@media (forced-colors:active){:root:not([data-font=sans]) .hero{forced-color-adjust:none}}
+/* the name stands there at once; only the light around the star and on the water comes up */
+@media (prefers-reduced-motion:no-preference){
+  .mark .glow{animation:appear 1.6s ease-out both}
+  .mark .glints{animation:appear 2.6s .8s ease-out both}
+}
