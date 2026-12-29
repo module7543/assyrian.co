@@ -83,6 +83,8 @@ button:active{opacity:.82}
 .share{margin-top:3.5rem;padding-top:1.75rem;border-top:1px solid var(--line);font:17px/1.5 var(--ui)}
 .share p{margin:0 0 1rem}
 .share .pass{vertical-align:middle;margin-block-end:.6rem;margin-inline-end:.35rem}
+/* the last and quietest line: the way to write to us */
+.share .write{margin:1.1rem 0 0;color:var(--muted)}
 a.pass{border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;transition:border-color .15s}
 a.pass:hover{border-color:var(--accent)}
 
